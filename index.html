@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 保良局胡忠中學・中四聖誕聯歡｜生活百科大挑戰 (4B・4D・4K・4R・4S) ✨</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes popIn {
+      0% { transform: scale(0.94) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); filter: brightness(0.9); }
+      50% { opacity: 1; transform: scale(1.15); filter: brightness(1.35); }
+    }
+    @keyframes spotlightPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.42), 0 8px 24px -6px rgba(220, 38, 38, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0), 0 10px 28px -6px rgba(220, 38, 38, 0.38); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes urgentRedGlow {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.78), 0 0 36px rgba(239, 68, 68, 0.4); border-color: #ef4444 !important; }
+      50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0.15), 0 0 56px rgba(239, 68, 68, 0.65); border-color: #dc2626 !important; }
+    }
+    @keyframes stageShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-10px) rotate(-0.5deg); }
+      30% { transform: translateX(10px) rotate(0.5deg); }
+      45% { transform: translateX(-8px) rotate(-0.3deg); }
+      60% { transform: translateX(8px) rotate(0.3deg); }
+      75% { transform: translateX(-4px); }
+    }
+    @keyframes flashScreen {
+      0% { opacity: 0.65; }
+      100% { opacity: 0; }
+    }
+    @keyframes countdownPop {
+      0% { transform: scale(0.35); opacity: 0; }
+      45% { transform: scale(1.16); opacity: 1; }
+      85% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+    @keyframes hypeBanner {
+      0% { transform: scale(0.55) translateY(20px); opacity: 0; }
+      18% { transform: scale(1.06) translateY(0); opacity: 1; }
+      30% { transform: scale(1) translateY(0); opacity: 1; }
+      80% { transform: scale(1) translateY(0); opacity: 1; }
+      100% { transform: scale(0.92) translateY(-18px); opacity: 0; }
+    }
+    @keyframes firePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    @keyframes mysteryShimmer {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    .animate-pop { animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .bulb-1 { animation: twinkle 2.1s infinite ease-in-out; }
+    .bulb-2 { animation: twinkle 2.1s 0.5s infinite ease-in-out; }
+    .bulb-3 { animation: twinkle 2.1s 1.0s infinite ease-in-out; }
+    .bulb-4 { animation: twinkle 2.1s 1.5s infinite ease-in-out; }
+    .urgent-stage-pulse { animation: urgentRedGlow 0.7s ease-in-out infinite; }
+    .animate-shake { animation: stageShake 0.48s cubic-bezier(.36,.07,.19,.97) both; }
+    .animate-flash { animation: flashScreen 0.65s ease-out forwards; }
+    .animate-cd-pop { animation: countdownPop 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-hype { animation: hypeBanner 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-fire { display: inline-block; animation: firePulse 1.05s ease-in-out infinite; }
+    .animate-mystery { animation: mysteryShimmer 1.8s ease-in-out infinite; }
+
+    .active-turn-card {
+      border-color: #dc2626 !important;
+      animation: spotlightPulse 2.1s infinite;
+      transform: translateY(-2px);
+    }
+    .festive-header-glow { background-image: radial-gradient(circle at 12% 0%, rgba(220, 38, 38, 0.16), transparent 45%),radial-gradient(circle at 88% 0%, rgba(16, 185, 129, 0.16), transparent 45%),radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.10), transparent 55%); }
+    .scene-hero-bg { background-image: radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.10), transparent 65%),radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.09), transparent 55%); }
+
+    #snowCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    #fxCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+    #vignetteUrgent {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      box-shadow: inset 0 0 95px rgba(220, 38, 38, 0.55);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #vignetteUrgent.active { opacity: 1; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen relative overflow-x-hidden">
+  <canvas id="snowCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+  <div id="vignetteUrgent"></div>
+  <div id="screenFlash" class="fixed inset-0 z-50 pointer-events-none"></div>
+  <div id="countdownOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs pointer-events-auto"></div>
+  <div id="hypeOverlay" class="fixed inset-0 z-50 pointer-events-none flex items-center justify-center p-4"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 space-y-3.5">
+    <!-- School-Branded Festive Header -->
+    <header class="relative bg-[var(--card)] festive-header-glow border border-[var(--border)] rounded-2xl overflow-hidden shadow-md">
+      <div class="w-full h-5 overflow-hidden select-none pointer-events-none opacity-95">
+        <svg viewBox="0 0 1000 28" preserveAspectRatio="none" class="w-full h-full">
+          <path d="M0,4 Q125,20 250,4 T500,4 T750,4 T1000,4" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+          <g><circle cx="55" cy="11" r="4.5" fill="#ef4444" class="bulb-1"/><circle cx="125" cy="14" r="4.5" fill="#f59e0b" class="bulb-2"/><circle cx="195" cy="11" r="4.5" fill="#10b981" class="bulb-3"/><circle cx="250" cy="6" r="4.5" fill="#38bdf8" class="bulb-4"/><circle cx="310" cy="12" r="4.5" fill="#ec4899" class="bulb-1"/><circle cx="375" cy="14" r="4.5" fill="#ef4444" class="bulb-2"/><circle cx="440" cy="11" r="4.5" fill="#f59e0b" class="bulb-3"/><circle cx="500" cy="6" r="4.5" fill="#10b981" class="bulb-4"/><circle cx="560" cy="11" r="4.5" fill="#38bdf8" class="bulb-1"/><circle cx="625" cy="14" r="4.5" fill="#ec4899" class="bulb-2"/><circle cx="690" cy="11" r="4.5" fill="#ef4444" class="bulb-3"/><circle cx="750" cy="6" r="4.5" fill="#f59e0b" class="bulb-4"/><circle cx="810" cy="11" r="4.5" fill="#10b981" class="bulb-1"/><circle cx="875" cy="14" r="4.5" fill="#38bdf8" class="bulb-2"/><circle cx="945" cy="11" r="4.5" fill="#ec4899" class="bulb-3"/></g>
+        </svg>
+      </div>
+
+      <div class="px-4 sm:px-5 pb-3.5 pt-1 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 text-white shadow-md flex items-center justify-center text-2xl shrink-0">🎄</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="schoolBannerTag" class="text-xs font-extrabold text-amber-600 dark:text-amber-400">保良局胡忠中學・中四級聖誕聯歡</span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">🎄 生活百科 100 題</span>
+              <span id="sdHeaderBadge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-black bg-red-600 text-white animate-pulse">⚡ 突然死亡加時賽</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-black tracking-tight truncate">生活百科大挑戰</h1>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] mt-0.5">
+              <span id="progressBadge" class="font-semibold text-[var(--foreground)]">已完成 0 / 50 題</span>
+              <span>•</span>
+              <span id="roundBadge" class="font-semibold">第 1 輪</span>
+              <span class="hidden lg:inline">• 👥每班輪派3人｜⚡極速<b class="text-amber-600 dark:text-amber-400">+4</b> 🚀快速<b class="text-sky-600 dark:text-sky-400">+3</b> ✅標準<b class="text-emerald-600 dark:text-emerald-400">+2</b> 🔥3連勝<b class="text-orange-600 dark:text-orange-400">+1</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button onclick="openGridModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:border-red-500/60 transition cursor-pointer shadow-xs">
+            📋 題庫
+          </button>
+          <button onclick="openHistoryModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:border-red-500/60 transition cursor-pointer shadow-xs">
+            📜 紀錄
+          </button>
+          <button id="podiumBtn" onclick="openPodiumModal(true)" class="hidden px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40 hover:opacity-90 transition cursor-pointer shadow-xs">
+            🏁 結束並頒獎
+          </button>
+          <button id="muteBtn" onclick="toggleMute()" class="px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--background)] border border-[var(--border)] hover:opacity-85 transition cursor-pointer" title="音效開關">
+            🔊
+          </button>
+          <button onclick="toggleFullscreen()" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--background)] border border-[var(--border)] hover:opacity-85 transition cursor-pointer" title="全螢幕投影 (F)">
+            ⛶ 投影
+          </button>
+          <button onclick="openSettingsModal()" class="px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--background)] border border-[var(--border)] hover:opacity-85 transition cursor-pointer" title="賽制設定">
+            ⚙️
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5-Class Scoreboard (4B, 4D, 4K, 4R, 4S) -->
+    <section aria-label="5班計分板">
+      <div id="scoreboardGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3"></div>
+    </section>
+
+    <!-- Topic Quick-Draw Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2 flex items-center gap-2.5 overflow-x-auto shadow-xs">
+      <span class="text-xs font-bold text-[var(--muted-foreground)] shrink-0">🎯 按主題出題：</span>
+      <div id="topicBar" class="flex items-center gap-2"></div>
+    </section>
+
+    <!-- Main Stage Card -->
+    <main id="stageCard" class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-md min-h-[450px] flex flex-col justify-between relative overflow-hidden transition-colors">
+      <!-- Populated dynamically by renderStage() -->
+    </main>
+
+    <!-- Footer Shortcuts Hint -->
+    <footer class="text-center text-xs text-[var(--muted-foreground)] hidden sm:block pb-1">
+      主持人快捷鍵：
+      <kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">Space</kbd> 暫停／繼續計時 ·
+      <kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">1-4</kbd> 選 A-D ·
+      <kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">Enter</kbd> 換人／開始出題 ·
+      <kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">F</kbd> 全螢幕
+    </footer>
+  </div>
+
+  <!-- Modal: 100-Question Grid -->
+  <div id="gridModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-6">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl animate-pop">
+      <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold">📋 100 題總覽格仔板</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">點擊任意題號即可為當前班別指定出題；灰色剔號代表已完成</p>
+        </div>
+        <button onclick="closeModal('gridModal')" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-xs font-bold cursor-pointer">關閉 ✕</button>
+      </div>
+      <div class="px-5 py-2.5 border-b border-[var(--border)] flex flex-wrap gap-2 text-xs font-semibold"><span class="px-2.5 py-0.5 rounded-full border bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30">1–20 香港生活</span><span class="px-2.5 py-0.5 rounded-full border bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30">21–40 飲食健康</span><span class="px-2.5 py-0.5 rounded-full border bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30">41–60 科技科學</span><span class="px-2.5 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30">61–80 安全理財</span><span class="px-2.5 py-0.5 rounded-full border bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30">81–100 聖誕冬季</span></div>
+      <div id="questionGridBody" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Suspenseful Olympic Podium + Special Awards + Export -->
+  <div id="podiumModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-3 sm:p-5">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl animate-pop overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[var(--border)] festive-header-glow flex items-center justify-between shrink-0">
+        <div>
+          <div id="podiumSchoolMeta" class="text-xs font-bold text-amber-600 dark:text-amber-400">保良局胡忠中學・中四級聖誕聯歡</div>
+          <h2 class="text-lg sm:text-xl font-black">🏆 生活百科大挑戰 · 榮耀頒獎台</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="revealAllQuickBtn" onclick="revealAllPodium()" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-bold cursor-pointer">⚡ 全部顯示</button>
+          <button onclick="closeModal('podiumModal')" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-xs font-bold cursor-pointer">關閉 ✕</button>
+        </div>
+      </div>
+      <div id="podiumBody" class="p-4 sm:p-5 space-y-4 overflow-y-auto"></div>
+      <div id="podiumFooter" class="px-4 sm:px-5 py-3 border-t border-[var(--border)] bg-[var(--background)]/60 flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- Modal: History Book -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-6">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-3xl max-h-[88vh] flex flex-col shadow-2xl animate-pop overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold">📜 歷史賽果紀錄冊</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">永久保存於本機瀏覽器，重置開新一場後仍可翻查及重新下載 PNG / CSV</p>
+        </div>
+        <button onclick="closeModal('historyModal')" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-xs font-bold cursor-pointer">關閉 ✕</button>
+      </div>
+      <div id="historyBody" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Settings -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-6">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-md shadow-2xl animate-pop overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between">
+        <h2 class="text-lg font-extrabold">⚙️ 賽制與活動設定</h2>
+        <button onclick="closeModal('settingsModal')" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-xs font-bold cursor-pointer">關閉 ✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-sm max-h-[78vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[var(--muted-foreground)] mb-1">學校／活動名稱</label>
+            <input id="schoolNameInput" type="text" maxlength="32" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-semibold text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[var(--muted-foreground)] mb-1">活動日期</label>
+            <input id="eventDateInput" type="text" maxlength="20" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-semibold text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[var(--muted-foreground)] mb-1.5">自訂 5 班名稱</label>
+          <div id="classNameInputs" class="grid grid-cols-5 gap-2"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[var(--muted-foreground)] mb-1">每題作答限時（秒）</label>
+            <input id="mainTimerInput" type="number" min="5" max="120" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[var(--muted-foreground)] mb-1">本場目標題數</label>
+            <select id="targetCountInput" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-semibold">
+              <option value="25">25 題（每班 5 輪）</option>
+              <option value="50">50 題（每班 10 輪）</option>
+              <option value="100">100 題（每班 20 輪）</option>
+            </select>
+          </div>
+        </div>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer select-none">
+          <input id="introToggleInput" type="checkbox" class="w-4 h-4 accent-amber-500" />
+          <span class="text-xs font-bold">出題前播放「3-2-1 GO!」緊張起步動畫</span>
+        </label>
+        <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <button onclick="resetFullGame()" class="px-3.5 py-2 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 border border-red-500/30 text-xs font-bold hover:bg-red-600/25 transition cursor-pointer">
+            🔄 重置今場開新局
+          </button>
+          <button onclick="saveSettings()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition cursor-pointer">
+            儲存設定
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========= 100 QUESTIONS & GAME CONFIG =========
+    const GAME_TITLE = "生活百科大挑戰";
+    const PNG_C1 = "#991b1b";
+    const PNG_C2 = "#065f46";
+    const QUESTIONS = [{"id": 1, "cat": "hk", "catName": "香港生活與交通", "visual": "🚐💨 🗣️「前面燈位有落！」", "q": "喺香港搭小巴返學，點解乘客通常會喺到達前一個街口就預早叫「前面燈位有落」？", "opts": ["因為法例規定小巴只可以喺紅綠燈前五十米內落客", "避免司機誤以為車上無人落車而直接轉上高速公路", "讓司機有足夠距離安全切線減速並靠邊停車", "因為小巴車廂隔音較差，提早講先方便司機聽清楚"], "ans": 2, "exp": "小巴行車較快，預早一個街口揚聲可讓司機安全切線埋站，唔使急煞！"}, {"id": 2, "cat": "hk", "catName": "香港生活與交通", "visual": "🚇🔔 🚪「嘟嘟嘟嘟嘟——」", "q": "搭港鐵時，點解月台廣播同車門提示燈都要特別警告乘客唔好喺「嘟嘟」聲響起後衝入車廂？", "opts": ["月台幕門會比車廂門早兩秒關閉，容易令乘客被困中間", "車門一旦開始關上，感應器會自動鎖死唔會再彈開", "衝門會即時觸發緊急煞車系統，令列車停駛至少十分鐘", "車門關閉力度大容易夾傷人，並會令整條路線班次延誤"], "ans": 3, "exp": "車門夾力唔細而且會觸發重新開門程序，令全線列車出現骨牌式延誤！"}, {"id": 3, "cat": "hk", "catName": "香港生活與交通", "visual": "💳📱 入閘「嘟！」亮起黃燈", "q": "喺港鐵入閘拍八達通時，點解部分學生或長者拍卡後閘機頂部會亮起黃燈，並發出唔同音調？", "opts": ["代表乘客今個月已搭滿指定次數，開始享有車費回贈", "代表張卡晶片接觸不良，需要去客務中心重新拍卡激活", "代表該張八達通餘額低於二十元，提醒乘客盡快增值", "用以識別特惠票種（如學生或長者八達通），方便職員核查"], "ans": 3, "exp": "特惠八達通（學生、小童、長者）拍閘時會亮黃燈及發出高音提示，方便職員識別。"}, {"id": 4, "cat": "hk", "catName": "香港生活與交通", "visual": "☕🍞 茶餐廳「茶走」", "q": "同同學去茶餐廳食早餐，聽到隔離枱叫「一杯茶走、一杯飛砂走奶」。請問「茶走」正確係指咩？", "opts": ["奶茶唔落淡奶同煉奶，淨係加白砂糖飲用", "凍奶茶唔落冰塊，但保留原本淡奶同糖漿份量", "奶茶唔落砂糖同淡奶，改為加入煉奶沖調", "奶茶少茶底多奶，等口感更滑同無咁濃茶味"], "ans": 2, "exp": "「茶走」＝走糖走淡奶改落煉奶，香滑又甜；「飛砂走奶」先係齋茶／齋啡！"}, {"id": 5, "cat": "hk", "catName": "香港生活與交通", "visual": "🚦🔊 紅綠燈下黃色盒仔", "q": "香港過馬路時，紅綠燈柱下面個黃色盒仔會發出唔同節奏嘅「嗒嗒」聲，仲會有輕微震動。呢個設計主要用途係？", "opts": ["利用低頻聲波提醒低頭睇手機嘅行人準備過馬路", "感應路口人流密度，自動延長繁忙時段嘅綠燈時間", "向附近汽車發出訊號，提醒司機前方有行人過路處", "協助視障人士透過聲頻快慢同觸感分辨紅燈、綠燈及閃燈"], "ans": 3, "exp": "「電子行人過路發聲裝置」底面仲有震動組件，幫視障及聽障人士安全過馬路。"}, {"id": 6, "cat": "hk", "catName": "香港生活與交通", "visual": "🚌🔴 vs 🚌🟢 紅Van定綠Van？", "q": "街邊同時見到紅色頂同綠色頂嘅公共小巴，兩者喺營運規定上最大嘅分別係咩？", "opts": ["綠色專線小巴有固定路線、車站及收費表，紅色小巴路線同收費較彈性", "綠色小巴只准喺日間行駛，通宵時段全部會轉為紅色小巴", "綠色小巴係政府直接營運，紅色小巴就全部屬於私人承包", "綠色小巴只可以行新界同九龍區，紅色小巴先可以過海去港島"], "ans": 0, "exp": "綠色專線小巴受運輸署規管固定路線同票價；紅色小巴較彈性，但部分禁區唔可以入。"}, {"id": 7, "cat": "hk", "catName": "香港生活與交通", "visual": "🏢🪜 商場「G/F、1/F、2/F」", "q": "約咗外國返嚟嘅親戚喺商場「2/F」等，點解佢行上一層就搵你唔到？因為香港嘅樓層標示沿用邊套制度？", "opts": ["英式制度：地面叫 G/F，上一層先係 1/F，2/F 係三樓", "美式制度：地面叫 G/F，但扶手電梯每一段會計做半層樓", "英式制度：地面叫 1/F，但為咗避開唔吉利數字會跳過部分樓層", "港式自訂制度：地下商舖叫 G/F，而 1/F 通常係停車場唔計數"], "ans": 0, "exp": "香港沿用英式叫法，G/F 係地面，1/F 係美式 2nd Floor，所以 2/F 要行上兩層！"}, {"id": 8, "cat": "hk", "catName": "香港生活與交通", "visual": "🌧️⚫ 天文台發出黑色暴雨警告", "q": "朝早返到學校之後，天文台先發出「黑色暴雨警告」。根據教育局指引，學校一般會點樣處理已返校學生？", "opts": ["如雨勢維持超過兩小時，改由校巴統一送所有學生回家", "立即分批通知家長喺半小時內親身到校接走所有學生", "安排學生留在校內安全地方，直至天氣及交通情況安全先放學", "照常上完頭兩堂後，提早喺中午十二時安排全校放學"], "ans": 2, "exp": "黑雨期間路面極易水浸，已返抵學校嘅學生應留在校內安全地方，直至情況安全。"}, {"id": 9, "cat": "hk", "catName": "香港生活與交通", "visual": "🍜🥢 麵檔餐牌寫住「細蓉」", "q": "去香港傳統麵家食宵夜，見餐牌寫住「細蓉」同「大蓉」。請問「細蓉」原本係指邊款食物？", "opts": ["細碗南乳豬手撈麵", "細碗陳皮紅豆沙甜品", "細碗傳統竹昇雲吞麵", "細碗手工魚蛋河粉"], "ans": 2, "exp": "雲吞麵舊稱「芙蓉麵」，簡稱「蓉」，所以細碗叫「細蓉」、大碗叫「大蓉」。"}, {"id": 10, "cat": "hk", "catName": "香港生活與交通", "visual": "🚇🎨 港鐵車站馬賽克牆色", "q": "搭港鐵時，彩虹站係七彩、金鐘站係深藍、太子站係紫色。當初港鐵為每個車站設計唔同主色，最主要原因係？", "opts": ["方便乘客（特別係長者、小童或不識字人士）一眼靠顏色認站", "為了區分邊啲車站屬於早期修正系統，邊啲屬於後期支線", "方便維修人員憑牆磚顏色判斷該站所屬嘅供電分區", "用唔同深淺嘅顏色調節月台光暗度，從而減省照明電費"], "ans": 0, "exp": "色彩識別系統係港鐵經典設計，喺車廂望出去一睇隻色就知到邊個站！"}, {"id": 11, "cat": "hk", "catName": "香港生活與交通", "visual": "🗑️🔵🟡🟤 街頭三色回收桶", "q": "喺街邊見到藍、黃、啡三色回收桶，以下邊個配對先係香港標準回收分類？", "opts": ["藍：膠樽／塑膠｜黃：廢紙｜啡：鋁罐／金屬", "藍：廢紙｜黃：鋁罐／金屬｜啡：膠樽／塑膠", "藍：廢紙｜黃：膠樽／塑膠｜啡：玻璃樽", "藍：金屬｜黃：廢紙｜啡：膠樽／塑膠"], "ans": 1, "exp": "記住口訣：「藍廢紙、黃鋁罐、啡膠樽」！紙包飲品盒就要去綠在區區回收呀。"}, {"id": 12, "cat": "hk", "catName": "香港生活與交通", "visual": "🚕🔴 🚕🟢 🚕🔵 三色的士", "q": "週末想去大嶼山梅窩同大澳玩，喺香港三種顏色嘅的士之中，邊一種先可以駛入大嶼山南部？", "opts": ["紅色市區的士同藍色大嶼山的士都可以自由出入", "綠色新界的士同藍色大嶼山的士均可覆蓋整個大嶼山", "只有藍色大嶼山的士先可以駛入大嶼山南部", "只要乘客願意支付額外附加費，三種的士都可以駛入"], "ans": 2, "exp": "紅的同綠的只可以去東涌、機場同迪士尼等指定區域，入梅窩大澳一定要搭藍的！"}, {"id": 13, "cat": "hk", "catName": "香港生活與交通", "visual": "🪜🚶‍♂️ 扶手電梯「左行右企」？", "q": "以前大家搭扶手電梯習慣「左行右企」，但近年港鐵同機電署都改為呼籲「左右企穩、握緊扶手」。背後除咗防跌倒，仲有咩工程原因？", "opts": ["兩邊都企定定可以令扶手電梯行得比平時快約兩成", "左右企穩可以減少電梯運作時嘅電力消耗約三成", "單邊站立令機件受力不均，加速損耗及增故障風險", "左邊行路會令扶手帶摩打過熱，容易觸發緊急停機"], "ans": 2, "exp": "單邊負重會加速驅動鏈同滾輪磨損，而且兩邊企穩整體疏導人流其實仲高！"}, {"id": 14, "cat": "hk", "catName": "香港生活與交通", "visual": "🫖🥟 酒樓飲茶「一盅兩件」", "q": "香港人講飲茶成日話「一盅兩件」，究竟最初嘅「一盅」同「兩件」分別係指咩？", "opts": ["一盅盅頭飯配兩款小菜", "一盅茶配兩件叉燒包或蝦餃", "一盅燉湯配兩件燒味", "一盅焗茶配兩籠點心"], "ans": 3, "exp": "「一盅兩件」原指舊式茶居一盅焗茶（蓋碗茶）配兩籠點心，係粵港飲茶文化縮影。"}, {"id": 15, "cat": "hk", "catName": "香港生活與交通", "visual": "📮🟢 香港街邊綠色郵筒", "q": "英國同昔日香港郵筒都係紅色，點解而家香港街頭嘅郵筒幾乎全部變咗綠色？", "opts": ["1980 年代為了配合港英政府美化市容計劃而改塗綠色", "1997 年香港回歸前後，香港郵政轉用綠色代表新形象與環保", "2003 年後為了將普通信件郵筒同紅色急件郵筒區分開來", "因為綠色油漆喺香港潮濕多雨氣候下最唔易褪色生鏽"], "ans": 1, "exp": "1997 年起香港郵政改用綠色為主色，現時全港仍保留少量具歷史價值嘅舊款郵筒。"}, {"id": 16, "cat": "hk", "catName": "香港生活與交通", "visual": "🏢🌬️ 商場冷氣開到超凍", "q": "香港商場夏天冷氣成日凍過雪櫃，除咗降溫之外，工程師將冷氣開得咁強仲有一個好重要嘅實際考慮，係咩？", "opts": ["抽走室內極高濕氣，防止天花冷凝滴水、地板濕滑同發霉", "因為商場中央冷氣機組只設固定低溫，無法按人流調高溫度", "因為玻璃幕牆吸熱太快，必須預先降至 18 度防止午後過熱", "保持低溫可以減慢商場內食肆油煙擴散去其他樓層嘅速度"], "ans": 0, "exp": "香港濕度極高，冷氣系統肩負強力抽濕任務，否則商場容易結水珠同發霉！"}, {"id": 17, "cat": "hk", "catName": "香港生活與交通", "visual": "⛴️🌊 天星小輪上下層分別", "q": "搭天星小輪由尖沙咀去中環，上層同下層收費唔同。除咗價錢平啲之外，下層仲有邊樣特色？", "opts": ["設有單車及大型行李專區，但全部係企位唔設座位", "貼近水面同船尾機房，而且無冷氣，可以近距離吹海風", "下層船艙只供月票乘客及長者使用，普通乘客不可進入", "下層靠岸時會比上層早落船，所以繁忙時間特別多上班族"], "ans": 1, "exp": "天星小輪下層票價更平，貼近海面同船員操作區，坐船吹海風別有風味！"}, {"id": 18, "cat": "hk", "catName": "香港生活與交通", "visual": "🏪🐟 放學食「篤魚蛋」", "q": "香港街頭小食「篤魚蛋」個「篤」字，喺廣東話入面原本係形容邊一個動作？", "opts": ["用大湯勺將魚蛋喺咖喱汁入面不斷攪勻", "用手輕輕擠壓魚蛋測試佢夠唔夠爽口", "用竹籤或尖物輕刺並拮起食物嚟食", "將魚蛋放落滾油度快炸令表面起泡彈牙"], "ans": 2, "exp": "廣東話「篤」即係用尖物輕刺／拮起，放學用竹籤篤魚蛋係香港學生集體回憶！"}, {"id": 19, "cat": "hk", "catName": "香港生活與交通", "visual": "🛑🅿️ 校門口路邊「雙黃線」", "q": "屋企人揸車車你返學，見到路邊畫住連續嘅「雙黃線」。根據香港《道路使用者守則》，雙黃線代表咩？", "opts": ["可以即停即走放低乘客，只要司機唔離開駕駛座就唔違例", "全日 24 小時禁止任何車輛停車上落客或裝卸貨物", "只喺平日朝早 7 點至夜晚 7 點禁止停車，公眾假期除外", "禁止私家車停泊，但的士及小巴可以短暫停車上落客"], "ans": 1, "exp": "雙黃線係全天候 24 小時禁止停車限制區，就算即停即走都有機會被抄牌！"}, {"id": 20, "cat": "hk", "catName": "香港生活與交通", "visual": "🐝🌳 郊遊遇見蜜蜂圍住飛", "q": "中四旅行去郊野公園燒烤，突然有隻蜜蜂喺你塊面附近盤旋。呢個時候最正確、最安全嘅應對方法係？", "opts": ["保持冷靜唔好大動作，護住頭面慢慢退後行開", "立即蹲低抱頭完全唔郁，等蜜蜂自己飛走為止", "向蜜蜂方向大力吹氣，用氣流將佢吹離自己身邊", "快速用手或紙巾將蜜蜂撥走，令佢唔好停喺皮膚上"], "ans": 0, "exp": "揮手拍打或大力吹氣（二氧化碳）會令蜜蜂覺得受威脅而發動攻擊，慢慢行開最穩陣！"}, {"id": 21, "cat": "food", "catName": "飲食與健康常識", "visual": "🍜⏱️ 煮即食麵幾時落味粉？", "q": "半夜煮公仔麵，有人水滾就落味粉，有人熄火先落。由香味同烹調角度睇，點解建議最後熄火前先落麻油同味粉？", "opts": ["味粉入面嘅增稠劑一早落會令湯底起泡溢瀉出鍋外", "香料同麻油經長時間高溫滾煮會揮發走味，最後落最能保留香氣", "味粉喺高溫沸水中會產生有害化學物質，必須降溫後先落", "早落味粉會令麵條吸收過多鹽分而變硬，失去彈牙口感"], "ans": 1, "exp": "麻油同香料好怕長時間高溫滾煮，熄火後再落最香；唔飲晒湯亦可減少攝取過多鈉！"}, {"id": 22, "cat": "food", "catName": "飲食與健康常識", "visual": "🧅😭 切洋蔥切到流晒眼水", "q": "家政堂切洋蔥切到全組眼淚直流。以下邊一個廚房小貼士，喺科學上最有效減少切洋蔥時流眼水？", "opts": ["預先將洋蔥雪凍，並用夠鋒利嘅刀切，減少細胞受壓釋放硫化物", "切之前將洋蔥放入熱水浸五分鐘，令刺激物質提早揮發", "切洋蔥時張開嘴巴用口呼吸，避免刺激氣體經鼻腔入眼", "先喺砧板表面塗上一層薄薄嘅生油，吸走洋蔥流出嘅汁液"], "ans": 0, "exp": "洋蔥細胞破裂會產生含硫氣體刺激眼睛；低溫可減慢酵素反應，利刀可減少擠壓細胞！"}, {"id": 23, "cat": "food", "catName": "飲食與健康常識", "visual": "🧋🧊 「無糖走冰」珍珠奶茶", "q": "好多同學為咗健康，買手搖珍珠奶茶會叫「走糖走冰」。但點解營養師依然話佢熱量唔低？", "opts": ["因為烏龍或紅茶茶葉經長時間浸泡會釋出大量植物油脂", "因為「走糖」只係減走白砂糖，仍然會保留原本一半果糖漿", "因為珍珠本身用糖漿煮過屬高澱粉，加上奶精或奶蓋脂肪含量高", "因為走冰後店員會倒多約三分之一嘅濃茶底，增加整體卡路里"], "ans": 2, "exp": "一份珍珠加奶精／奶蓋本身就已經有 250–400 卡路里，就算茶底走糖都唔算低卡！"}, {"id": 24, "cat": "food", "catName": "飲食與健康常識", "visual": "🍎🟤 切開蘋果好快變啡色", "q": "朝早切好蘋果帶返學，小息打開盒已經變到啡啡黃黃。點樣可以最簡單有效減慢蘋果氧化變啡？", "opts": ["用滾水快速烚十秒再抹乾，鎖住表面果肉水分", "浸一浸淡鹽水或滴幾滴檸檬汁，抑制多酚氧化酶作用", "用廚房紙緊緊包實蘋果，吸收表面滲出嘅果汁", "切開後立即放入冰格雪十分鐘，令表層結出薄冰隔絕空氣"], "ans": 1, "exp": "檸檬汁嘅維他命 C 同酸性，或者淡鹽水都可以有效減慢多酚氧化酶令蘋果變啡！"}, {"id": 25, "cat": "food", "catName": "飲食與健康常識", "visual": "🥚💧 清水測試雞蛋新鮮度", "q": "喺雪櫃搵到隻唔記得幾時買嘅雞蛋，放入一杯清水度測試。如果隻蛋「浮咗上水面」，通常代表咩？", "opts": ["存放太久令氣室變大，好可能已經變壞唔新鮮", "隻蛋屬於雙黃蛋或蛋黃較大，所以重心偏上浮起", "雪櫃溫度太低令蛋白局部結霜，放返室溫就會沉底", "隻蛋非常新鮮，蛋殼氣孔仲未入水所以浮力特別大"], "ans": 0, "exp": "新鮮雞蛋氣室細，會橫躺沉喺杯底；放越耐氣室越大，浮上水面就多數已經變壞！"}, {"id": 26, "cat": "food", "catName": "飲食與健康常識", "visual": "🌶️🔥 食特辣米線辣到噴火", "q": "同同學挑戰「特辣」米線，辣到條脷又痛又麻！枱面有冰水、汽水、牛奶同熱茶，邊一種解辣最科學有效？", "opts": ["冰水，因為低溫可以即時分解口腔入面殘留嘅辣椒素", "凍汽水，因為二氧化碳氣泡可以將辣椒素由味蕾表面沖走", "熱茶，因為熱水比凍水更容易溶解油脂同辣椒辣味", "牛奶或乳酪，因為酪蛋白能包覆並帶走脂溶性嘅辣椒素"], "ans": 3, "exp": "辣椒素係脂溶性唔溶於水！飲水只係短暫降溫，牛奶嘅酪蛋白同脂肪先真正解辣！"}, {"id": 27, "cat": "food", "catName": "飲食與健康常識", "visual": "🍌⚫ 香蕉擺入雪櫃變黑晒", "q": "驚啲香蕉熟得太快放咗入雪櫃，點知第二朝成條蕉皮黑晒！咁入面條蕉肉其實仲食唔食得？", "opts": ["蕉皮只係低溫凍傷變黑，只要果肉無發霉發酸，其實仍然食得", "蕉皮變黑代表果肉已經開始發酵變質，唔建議再直接生食", "低溫會令香蕉產生輕微寒性毒素，必須加熱煮熟先可以食", "只有表皮一半以下變黑先食得，全黑代表果肉已完全壞掉"], "ans": 0, "exp": "香蕉係熱帶水果，低溫會破壞表皮細胞令蕉皮變黑，但入面果肉其實仲好地地！"}, {"id": 28, "cat": "food", "catName": "飲食與健康常識", "visual": "🍞🟢 麵包邊生咗一粒霉點", "q": "朝早趕出門見方包邊緣生咗一粒好細嘅綠色霉菌，如果用刀切走發霉嗰一角，淨低嗰塊仲可唔可以食？", "opts": ["如果只係表面有一點細霉菌而無異味，切走後即日食完就無問題", "唔應該食，因為麵包疏鬆多孔，肉眼睇唔到嘅菌絲同毒素可能已擴散", "放進微波爐高火叮三十秒殺菌後，切走發霉部分便能安全食用", "只要切走霉點周圍至少兩厘米，再放入多士爐高溫烘脆就可以食"], "ans": 1, "exp": "麵包質地鬆軟，霉菌菌絲好快蔓延全塊，而且部分霉菌毒素連高溫烘烤都破壞唔到！"}, {"id": 29, "cat": "food", "catName": "飲食與健康常識", "visual": "🍯⏳ 幾乎「永不過期」嘅食物", "q": "以下四種常見食材，邊一種喺密封乾燥保存下幾乎「永不變質」，連古埃及墓穴出土幾千年後都仲未腐壞？", "opts": ["真空包裝白米", "純天然蜂蜜", "純橄欖油", "未開封全脂奶粉"], "ans": 1, "exp": "純天然蜂蜜含水量極低、糖分極高又呈弱酸性，細菌無法繁殖，密封防潮放幾多年都唔壞！"}, {"id": 30, "cat": "food", "catName": "飲食與健康常識", "visual": "🥤🦷 飲完可樂應唔應該即刻刷牙？", "q": "飲完一大杯可樂或橙汁後，牙醫點解反而建議「先用清水漱口，等約 30 分鐘後先刷牙」？", "opts": ["即刻刷牙會將酸性殘留物推進牙齦縫隙，容易引起牙肉發炎", "剛飲完凍飲牙齒神經較敏感，等半小時回溫先刷唔會牙骹痛", "汽水糖分遇上牙膏起泡劑會變成黏稠薄膜，反而更難刷走", "酸性飲品會暫時軟化牙齒琺瑯質，即刻刷牙會加速磨損琺瑯質"], "ans": 3, "exp": "酸性飲品會短暫軟化琺瑯質，先清水漱口，等口水幫牙齒重新礦化約半小時再刷最護齒！"}, {"id": 31, "cat": "food", "catName": "飲食與健康常識", "visual": "🍚🔥 點解隔夜飯炒飯特別好食？", "q": "酒樓大廚都鍾意用「隔夜冷飯」炒飯，話咁先可以炒到粒粒分明。背後主要嘅食物科學原因係？", "opts": ["冷飯澱粉轉化為抗性澱粉後會釋出天然甜味，炒起上嚟特別香", "隔夜飯經過雪櫃冷藏後米粒收縮變硬，吸油力比熱飯低一半", "冷飯放涼後澱粉回生、表面水分收乾，落鑊唔易黐埋一舊", "熱飯入面殘留過多水蒸氣，一落鑊會令雞蛋同油無法均勻包住飯粒"], "ans": 2, "exp": "剛煲好嘅熱飯表面水氣重容易黏糊；放涼收乾表面水分先炒到爽口「黃金炒飯」！"}, {"id": 32, "cat": "food", "catName": "飲食與健康常識", "visual": "💤🍽️ 午飯後特別「飯氣攻心」", "q": "午飯食完一大碟乾炒牛河或叉燒飯，上數學堂即刻眼皮重到撐唔開。生理上最主要係咩原因引起？", "opts": ["高升糖碳水引致血糖波動，加上副交感神經活躍致昏沉", "胃部消化食物時會抽走大腦超過一半血液供應，導致大腦短暫缺氧", "飽餐後橫膈膜受胃部壓迫令呼吸變淺，減少身體攝氧量所致", "米飯入面嘅澱粉會直接轉化為褪黑激素，令大腦發出睡覺訊號"], "ans": 0, "exp": "「血液全部流去胃」其實係常見誤解！主因係高升糖碳水引致血糖波動同副交感神經活躍！"}, {"id": 33, "cat": "food", "catName": "飲食與健康常識", "visual": "🍫🐕 點解狗狗唔食得朱古力？", "q": "開聖誕派對時千祈唔好餵朱古力畀屋企隻狗狗食，主要因為朱古力含有邊種令狗狗極難代謝嘅物質？", "opts": ["反式脂肪與可可脂，會阻塞狗狗細小嘅腸道同膽管", "苯乙胺成分，會令狗狗出現嚴重過敏同呼吸困難", "高濃度乳糖與砂糖，會令狗狗血糖瞬間飆升引致休克", "可可鹼，狗狗代謝極慢，少量已可引致中毒"], "ans": 3, "exp": "人類好快代謝可可鹼，但貓狗代謝極慢，特別係黑朱古力濃度高，極易令狗狗中毒！"}, {"id": 34, "cat": "food", "catName": "飲食與健康常識", "visual": "🥕👀 食紅蘿蔔對眼睛真正功效", "q": "成日聽長輩講「食多啲紅蘿蔔對眼好」，其實紅蘿蔔入面嘅 β-胡蘿蔔素（轉化為維他命 A）真正幫到眼睛嘅地方係？", "opts": ["促進眼球房水循環，有效降低青光眼同散光風險", "能夠過濾手機同電腦螢幕發出嘅高能量藍光傷害", "協助視網膜合成視紫質，預防夜盲症同減輕眼乾", "可以放鬆睫狀肌，長期食用有助減輕 50 至 100 度近視"], "ans": 2, "exp": "維他命 A 係暗處視覺嘅重要元素，能預防夜盲症，但並唔能夠醫好或逆轉近視度數！"}, {"id": 35, "cat": "food", "catName": "飲食與健康常識", "visual": "🥩❄️ 解凍急凍牛扒嘅正確做法", "q": "準備煮聖誕大餐，點解食物安全中心最唔建議「將急凍肉直接放喺室溫枱面解凍一整日」？", "opts": ["空氣中嘅氧氣會令室溫解凍嘅肉迅速氧化變苦，影響口感", "肉塊內外溫差太大會令中間永遠解唔到凍，煎出嚟外燶內生", "室溫解凍會令肉類細胞壁破裂，流失超過一半蛋白質同鐵質", "長期停留室溫危險溫度帶，細菌極速繁殖"], "ans": 3, "exp": "最安全做法係提早一晚放雪櫃下格（4°C 或以下）慢解凍，或用微波爐解凍後即刻煮！"}, {"id": 36, "cat": "food", "catName": "飲食與健康常識", "visual": "☕⏰ 下午飲咖啡影響夜晚瞓覺", "q": "下晝 5 點飲咗杯濃咖啡提神，點知凌晨 2 點仲眼光光瞓唔著。一般成年人代謝咖啡因嘅「半衰期」大約係幾耐？", "opts": ["約 1 至 2 小時", "約 30 至 45 分鐘", "約 10 至 12 小時", "約 4 至 6 小時"], "ans": 3, "exp": "咖啡因半衰期約 4–6 小時，即係下晝 5 點飲完，夜晚 11 點體內仲有一半咖啡因！"}, {"id": 37, "cat": "food", "catName": "飲食與健康常識", "visual": "🍅🥗 番茄係生果定蔬菜？", "q": "同同學爭論番茄算生果定蔬菜。如果純粹從「植物學」定義出發，番茄其實屬於邊一類？", "opts": ["塊莖類植物，同薯仔、蕃薯屬於同一個植物分類", "兩者皆是，植物學上會將番茄列為「果菜混合科」", "果實（生果），因為佢由花朵子房發育而成並內含種子", "蔬菜，因為佢糖分低而且主要作為鹹味烹調食材"], "ans": 2, "exp": "植物學上番茄、青瓜、南瓜都係果實；烹飪上先當佢係蔬菜，美國最高法院 1893 年都審過呢單案！"}, {"id": 38, "cat": "food", "catName": "飲食與健康常識", "visual": "🥤🧊 凍汽水入面支飲管自己浮起", "q": "買杯凍檸樂一插支飲管落去，點解支飲管好快就會自己慢慢升上嚟，甚至彈出杯面？", "opts": ["因為汽水密度比清水高好多，普通飲管本身就沉唔落底", "汽水釋出嘅二氧化碳氣泡附着喺飲管壁，增加整體浮力將佢托起", "因為冰塊慢慢融化令液面上升，從而將較輕嘅飲管推上去", "因為膠飲管內部充滿空氣，遇凍收縮後產生向上吸力"], "ans": 1, "exp": "二氧化碳氣泡黐滿飲管表面，就似幫飲管戴咗無數迷你水泡，將佢浮起！"}, {"id": 39, "cat": "food", "catName": "飲食與健康常識", "visual": "🥔🟢 發芽又變青綠色嘅薯仔", "q": "煮薯蓉前發現個薯仔發咗芽，表皮仲變咗青綠色。最安全嘅處理方法係？", "opts": ["只要個芽未長過一厘米，洗乾淨照常蒸熟對人體就無大礙", "將薯仔切粒浸入淡鹽水一小時稀釋毒素後，再高溫油炸便可食用", "成個棄置唔好食，因為含有耐熱毒素龍葵鹼，煮熟亦難完全破壞", "只要厚批走青色表皮同挖深芽眼，其餘白色部分徹底烚熟就可食"], "ans": 2, "exp": "發芽變綠嘅薯仔含大量「龍葵鹼」，耐熱性極高，一般烹調溫度好難分解，食咗會頭暈嘔吐！"}, {"id": 40, "cat": "food", "catName": "飲食與健康常識", "visual": "💧🏃‍♂️ 短時間打波後飲咩補水？", "q": "小息或放學輕鬆打咗 20 分鐘籃球射波，並無大汗淋漓。營養角度上，呢種短時間輕度運動後最理想嘅補水飲品係？", "opts": ["飲用等滲透壓運動飲品，迅速補充電解質", "飲用淡鹽水，預防運動後出現肌肉抽筋", "飲用普通清水已經完全足夠", "飲用低糖果汁，同時補充水分同維他命 C"], "ans": 2, "exp": "一般持續超過 1 小時、高強度大量流汗嘅運動先需要運動飲品；平時飲清水最健康！"}, {"id": 41, "cat": "tech", "catName": "科技與生活科學", "visual": "📱💦 手機跌落水即刻塞米缸？", "q": "部電話唔小心跌咗落洗手盆，網上流傳「塞入白米缸過夜吸水」，但點解 Apple 官方同維修師傅都叫大家唔好咁做？", "opts": ["白米只會吸走螢幕表面水分，對機身內部完全無任何吸濕作用", "細小澱粉同米糠粉塵會鑽入充電口同機身，遇水變糊反而損壞零件", "白米吸水時會產生靜電，容易燒毀手機主板嘅電源晶片", "密封米缸會令機內水氣無法散走，加速金屬零件生鏽發霉"], "ans": 1, "exp": "Apple 官方明確提醒唔好塞米缸，亦唔好用風筒熱風吹！應立即熄機、輕拍出水分放通風處自然風乾。"}, {"id": 42, "cat": "tech", "catName": "科技與生活科學", "visual": "🔋⚡ 成晚插住手機叉電會充爆？", "q": "每晚臨瞓插住手機叉電到天光，其實現代智能手機有邊種保護機制，令電池唔會「無限過充」？", "opts": ["鋰電池充滿後電阻會變成無限大，電流自然無法再流入電池", "內置電源管理晶片喺充滿後會自動停充或轉為最佳化緩充，唔會充爆", "充電線插頭內置溫度保險絲，充滿 100% 後會自動切斷物理供電", "手機充滿後會自動進入深度休眠，完全停止一切後台運作同耗電"], "ans": 1, "exp": "現代手機有智能電池管理（如最佳化電池充電），唔會充爆，但千祈唔好放枕頭底焗住散唔到熱！"}, {"id": 43, "cat": "tech", "catName": "科技與生活科學", "visual": "📶🏠 屋企 Wi-Fi 路由器擺位", "q": "喺房打機成日斷線爆 Ping，想改善全屋 Wi-Fi 訊號覆蓋，路由器（Router）應該擺喺邊度效果最好？", "opts": ["放喺全屋最入面嘅睡房，令訊號由內向外單方向集中發射", "貼近窗邊放置，利用室外開揚空間減少室內訊號反射干擾", "放喺電視機或音響旁邊較低嘅櫃入面，避免高處灰塵影響散熱", "屋企中央較高、開揚無遮擋位置，遠離厚水泥牆、魚缸同微波爐"], "ans": 3, "exp": "Wi-Fi 訊號最怕厚牆、金屬、水（魚缸）同 2.4GHz 微波爐干擾，擺喺屋企中央高處最平均！"}, {"id": 44, "cat": "tech", "catName": "科技與生活科學", "visual": "🍲⚡ 錫紙／金屬餐具入微波爐", "q": "點解唔可以直接將包住錫紙嘅外賣，或者金屬叉直接放入微波爐「叮」熱？", "opts": ["金屬會吸收晒所有微波能量瞬間熔化，污染食物並釋出有毒氣體", "金屬反射微波並喺尖端產生電弧火花，容易起火", "金屬會令爐內氣壓急升，導致微波爐門自動彈開造成燙傷", "微波無法穿透金屬，會令爐內磁控管因為無負載而喺三秒內燒毀"], "ans": 1, "exp": "特別係有皺褶嘅錫紙同叉嘅尖端，極易產生高壓電弧火花，隨時引發火警！"}, {"id": 45, "cat": "tech", "catName": "科技與生活科學", "visual": "✈️📱 上飛機開「飛行模式」", "q": "搭飛機起飛前空姐會提醒開「飛行模式」，從通訊技術角度睇，最主要目的係咩？", "opts": ["因為飛機喺三萬呎高空收唔到漫遊訊號，開咗只係防止產生天價數據費", "防止手機高空不斷高功率搵訊號，干擾通訊並極速耗電", "避免高空低氣壓下手機接收衛星訊號時電池過熱發脹", "防止乘客手機嘅藍牙同 Wi-Fi 頻率直接干擾飛機引擎嘅電腦控制系統"], "ans": 1, "exp": "高空收唔到地面基站，手機會自動調高發射功率拼命搵訊號，既可能干擾機艙無線電又好快無電！"}, {"id": 46, "cat": "tech", "catName": "科技與生活科學", "visual": "🔍🔐 網址開頭嘅 `https://`", "q": "網購或登入帳號時，專家常提醒檢查網址開頭係 `https://` 而唔係 `http://`。當中嘅 `s` 真正代表咩？", "opts": ["Speed，代表採用新一代高速協定，同時具備自動攔截惡意程式功能", "Safe，代表該網站已通過政府及防毒機構認證，保證絕對唔係假網站", "Secure，代表瀏覽器同網站之間嘅資料經過加密傳輸，防中途竊聽", "Server，代表該網站使用獨立雲端伺服器，唔會出現資料外洩"], "ans": 2, "exp": "`HTTPS` 確保傳輸加密；但要小心！釣魚假網站而家都可以申請到 HTTPS，所以仲要核對清楚域名！"}, {"id": 47, "cat": "tech", "catName": "科技與生活科學", "visual": "🧊🥤 凍飲膠杯外面點解「出汗」？", "q": "夏天買杯凍檸茶放喺枱面幾分鐘，隻杯外面濕晒仲滴到成張枱都係水。呢啲水珠其實係點嚟？", "opts": ["因為膠杯壁有極微細氣孔，杯內冷飲滲透出表面形成水珠", "空氣中嘅水蒸氣接觸到冰凍杯壁，冷卻凝結成小水珠", "因為冰塊融化時體積膨脹，將杯邊凝結嘅水氣推落杯身外面", "因為凍飲令膠杯內外出現氣壓差，將空氣中嘅霧氣吸到杯壁"], "ans": 1, "exp": "呢個係經典物理現象「凝結（Condensation）」，空氣越潮濕，杯外面「出汗」越犀利！"}, {"id": 48, "cat": "tech", "catName": "科技與生活科學", "visual": "👂🎧 搭港鐵戴耳機保護聽力", "q": "港鐵車廂好嘈，好多人會不自覺將耳機越開越大聲。除咗調細聲，點樣做最有助長遠保護聽力？", "opts": ["改用隔音或主動降噪耳機，減少推大音量嘅需要", "每次只戴單邊耳機輪流聽，等另一隻耳仔可以同時休息", "改用開放式耳掛耳機，等環境聲同音樂混合減低耳膜壓力", "將手機等化器嘅低音（Bass）調到最高，令細聲啲都聽得清楚"], "ans": 0, "exp": "主動降噪能減少背景噪音，令你唔使推爆音量都聽得清，減低內耳毛細胞永久受損風險！"}, {"id": 49, "cat": "tech", "catName": "科技與生活科學", "visual": "🪞🚿 冬天沖涼浴室塊鏡起晒霧", "q": "冬天沖完熱水涼塊鏡白茫茫一片。沖涼前喺鏡面薄薄抹一層邊樣日常用品再抹乾，可以暫時達到防霧效果？", "opts": ["少許酒精搓手液，令鏡面迅速降溫以減少水蒸氣凝結", "少許番梘水或洗潔精，降低水珠張力形成透明水膜", "少許白醋或檸檬汁，用酸性中和熱水蒸氣防止水氣附着", "少許食用油，喺玻璃表面形成防水保護層排走所有水蒸氣"], "ans": 1, "exp": "番梘／洗潔精／剃鬚膏含表面活性劑，能防止水氣凝成一粒粒散射光線嘅小霧珠！"}, {"id": 50, "cat": "tech", "catName": "科技與生活科學", "visual": "🌩️⚡ 先見閃電、過 3 秒先聽到雷聲", "q": "落大雨見到閃電後，數咗 3 秒先聽到雷聲。按聲音喺空氣嘅傳播速度推算，嗰道閃電大約喺你幾遠之外？", "opts": ["大約 300 米外（每 1 秒大約等於 100 米距離）", "大約 1 公里外（聲音每秒約行 340 米）", "大約 100 米外，因為雲層厚度會大幅拖慢雷聲傳播速度", "大約 3 公里外（每 1 秒大約等於 1 公里距離）"], "ans": 1, "exp": "光速極快幾乎瞬間到達，音速約每秒 340 米，所以相隔 3 秒 ≈ 1 公里外！"}, {"id": 51, "cat": "tech", "catName": "科技與生活科學", "visual": "⌨️🔄 唔小心刪晒成篇中文作文！", "q": "打緊 1,000 字作文時唔小心全選按咗 Delete，成篇文瞬間消失！第一時間應該按邊個救命快捷鍵復原？", "opts": ["`Ctrl + Z`（Mac 為 `Cmd + Z`）", "`Ctrl + R`（Mac 為 `Cmd + R`）", "`Ctrl + Y`（Mac 為 `Cmd + Y`）", "`Ctrl + B`（Mac 為 `Cmd + B`）"], "ans": 0, "exp": "`Ctrl + Z` 係復原（Undo），`Ctrl + Y` 係重做（Redo）！平時亦記得開自動儲存呀！"}, {"id": 52, "cat": "tech", "catName": "科技與生活科學", "visual": "🖨️📄 A4 紙同 A3 紙邊張大啲？", "q": "交功課成日用 A4 紙，印海報有時用 A3 紙。根據國際 ISO 216 紙張標準，A3 同 A4 嘅面積關係係？", "opts": ["A3 同 A4 面積一樣，只係 A3 紙質較厚適合打印海報", "A3 係 A4 嘅兩倍大，將一張 A3 對摺一半啱啱好係兩張 A4", "A4 係 A3 嘅兩倍大，數字越大代表紙張面積越大", "A3 比 A4 大約一半（1.5 倍），主要係長度拉長但闊度不變"], "ans": 1, "exp": "ISO 標準由最大嘅 A0 開始，每對摺一次數字加 1，所以數字越細張紙越大！"}, {"id": 53, "cat": "tech", "catName": "科技與生活科學", "visual": "🌙👀 熄晒燈匿喺被竇碌手機", "q": "夜晚熄晒房燈喺被竇玩手機，眼科醫生話比開燈玩更傷眼。以下邊個係最主要嘅醫學原因？", "opts": ["夜晚熄燈後眼球眨眼次數會增加一倍，導致眼瞼肌肉過度疲勞", "黑暗環境下手機螢幕會自動增強紫外線輸出，直接灼傷角膜表層", "黑暗中手機自動調高螢幕更新率，令視覺神經無法適應而頭暈", "黑暗中瞳孔放大，強光與藍光集中入眼更易傷眼"], "ans": 3, "exp": "熄燈玩手機令瞳孔放大、光暗反差極大，加上藍光抑制褪黑激素，既傷眼又易失眠！"}, {"id": 54, "cat": "tech", "catName": "科技與生活科學", "visual": "🧊🚪 雪櫃門無閂實成晚", "q": "夜晚攞雪糕唔小心無閂實雪櫃門，第二朝見雪櫃入面結晒霜。除咗浪費電力，仲對雪櫃造成咩影響？", "opts": ["暖濕空氣不斷湧入結霜，壓縮機須持續全速運作，極易過熱縮短壽命", "雪櫃內嘅製冷劑會因為門未關上而慢慢揮發洩漏到廚房空氣中", "只會令門邊膠條變硬老化，對雪櫃內部機件運作影響唔大", "雪櫃內溫度太高會令感溫器永久失靈，以後無法再正常製冷"], "ans": 0, "exp": "壓縮機長時間唔停機過熱運作最傷機！而家好多雪櫃開門太耐都會響警號提你閂門。"}, {"id": 55, "cat": "tech", "catName": "科技與生活科學", "visual": "🔊🎤 咪高峰行近喇叭「咇————！」", "q": "聖誕聯歡禮堂司儀拎住支咪行近大喇叭，全場突然響起超刺耳嘅「咇————」尖叫聲！呢個聲學現象叫做？", "opts": ["相位抵銷（Phase Cancellation）：左右兩個喇叭聲波互相碰撞產生高音", "過載失真（Clipping）：司儀講嘢太大聲令擴音機瞬間爆音", "聲音回授（Audio Feedback / 嘯叫）：喇叭聲音被咪再收音並無限循環放大", "電磁干擾（EMI）：無線咪頻率同禮堂 Wi-Fi 路由器頻段重疊撞車"], "ans": 2, "exp": "下次上台做司儀，記得咪頭千祈唔好對住喇叭，一響就即刻拎開支咪或者企遠少少！"}, {"id": 56, "cat": "tech", "catName": "科技與生活科學", "visual": "🧼🦠 酒精搓手液 vs 番梘洗手", "q": "雙手黐滿油漬或者去完廁所後，點解衛生防護中心話用「番梘加流水洗手」比「酒精搓手液」更可靠？", "opts": ["酒精無法清除油污，且對部分無包膜病毒（如諾如病毒）殺滅效力較弱", "番梘屬於強鹼性清潔劑，消毒殺菌能力本身比 75% 酒精高三倍", "酒精揮發速度太快，接觸皮膚不足十秒已經完全失去消毒作用", "酒精搓手液只可以殺死細菌，對所有呼吸道同腸胃病毒都完全無效"], "ans": 0, "exp": "番梘加清水搓洗至少 20 秒可以物理沖走油垢同包括諾如病毒在內嘅各類病菌！"}, {"id": 57, "cat": "tech", "catName": "科技與生活科學", "visual": "🪫🥶 冬天滑雪手機突然由 40% 跌到 1%！", "q": "聖誕去日本北海道滑雪影相，明明手機仲有 40% 電，點知喺雪地影兩張就突然跌到 1% 自動熄機！背後原因係？", "opts": ["低溫令鋰電池內部化學反應減慢、內阻上升，電壓驟降觸發低電量保護", "雪地反光太強令手機螢幕自動開到最高亮度，幾分鐘內耗盡所有電量", "零下低溫會令電池入面嘅電解液徹底結冰，令電池永久失去儲電能力", "低溫環境會令手機處理器強行降頻並耗用雙倍電力維持機身溫度"], "ans": 0, "exp": "鋰電池最啱室溫運作！喺極凍地方記得將手機放喺貼身內袋保暖，暖返部機啲電通常會「返生」！"}, {"id": 58, "cat": "tech", "catName": "科技與生活科學", "visual": "🚗🪟 冬天車廂擋風玻璃起霧", "q": "冬天一家人揸車去睇燈飾，車內好暖但擋風玻璃起晒霧。點解開「冷氣（A/C）吹擋風玻璃」可以極速清霧？", "opts": ["冷氣會令車廂溫度瞬間低過室外，從而完全阻止水蒸氣凝結", "冷氣系統會將車外乾燥冷風直接導入，稀釋車內嘅二氧化碳濃度", "冷氣系統同時具備強力抽濕功能，吹出乾燥空氣能迅速帶走玻璃水氣", "擋風玻璃出風口設有發熱絲，必須開啟 A/C 掣先會同步通電加熱"], "ans": 2, "exp": "開 A/C 抽濕係汽車除霧神器！就算開住暖風，同時撳著 A/C 掣都可以吹出乾燥暖風除霧！"}, {"id": 59, "cat": "tech", "catName": "科技與生活科學", "visual": "📷✨ 閃光燈影合照出現「紅眼」", "q": "用傳統閃光燈喺暗處影派對合照時，點解有時相入面啲人對眼會發紅光？", "opts": ["暗處瞳孔放大，強光直射入眼底並反射視網膜微絲血管嘅紅色", "暗處人眼虹膜色素會暫時變淺，令閃光燈拍出偏紅嘅反光", "閃光燈紅外線對焦燈喺快門打開瞬間反射喺角膜表面", "眼球晶狀體將白色閃光折射分離，只有紅光能夠反射返鏡頭"], "ans": 0, "exp": "現代手機同相機用「防紅眼預閃」令瞳孔先縮細，或者靠 AI 自動修走紅眼！"}, {"id": 60, "cat": "tech", "catName": "科技與生活科學", "visual": "🧻🔄 廁紙卷應該向前定貼牆？", "q": "世紀生活大辯論！根據 1891 年發明捲筒廁紙支架嘅原創專利設計圖，廁紙尾端係點樣掛法？", "opts": ["紙尾喺外面（向前垂落），方便撕取並減少雙手觸碰牆面細菌", "紙尾貼住牆壁（向後垂落），防止紙卷被風吹散或被寵物撥落地下", "原創專利其實係垂直放置喺洗手盆側邊，而非橫向掛牆", "專利圖同時列出兩種掛法，並無指明邊一種係標準方向"], "ans": 0, "exp": "1891 年 Seth Wheeler 嘅專利原圖正係「向前垂落」！不過屋企有貪玩貓咪就另計啦～"}, {"id": 61, "cat": "safe", "catName": "安全急救與理財", "visual": "🍳🔥 屋企煎嘢滾油突然起火！", "q": "喺廚房炸嘢時油鑊突然起火！呢個危急時刻，以下邊一個動作**絕對唔可以**做？", "opts": ["用金屬鑊蓋由側面平推蓋實個鑊，隔絕氧氣", "立即關掉爐頭煤氣或電磁爐電源", "如火勢失控，立即撤離並致電 999 求助", "立即向油鑊倒大量清水，企圖盡快淋熄火焰"], "ans": 3, "exp": "油比水輕而且極高溫滾油遇水會瞬間汽化劇烈炸開！切記熄火＋蓋金屬蓋或用滅火毯！"}, {"id": 62, "cat": "safe", "catName": "安全急救與理財", "visual": "👃🩸 冬天乾燥突然流鼻血", "q": "冬天乾燥上堂時隔離位同學突然流鼻血，根據現代正確急救指引，應該叫佢點做？", "opts": ["頭向後仰望住天花板，同時用紙巾塞實鼻孔防止血滴落衫", "身體微向前傾，捏住鼻翼軟骨約十多分鐘並用口呼吸", "立即平躺喺長椅上面，並用冰袋直接敷喺後頸大動脈位", "先用力擤清鼻腔內嘅血塊，再頭向後仰等血自然凝固"], "ans": 1, "exp": "頭向後仰會令鼻血倒流入喉嚨甚至氣管引致嗆咳嘔吐！微向前傾兼按壓鼻翼軟骨先正確。"}, {"id": 63, "cat": "safe", "catName": "安全急救與理財", "visual": "🔥🖐️ 整曲奇唔小心焫親手指", "q": "從焗爐拎聖誕曲奇時手指焫親紅晒好痛！以下邊一個係醫學認可嘅燒傷／燙傷急救第一步？", "opts": ["立即塗上薄薄一層牙膏或蘆薈啫喱，隔絕空氣防止起水泡", "如傷口開始起水泡，先用消毒針刺穿放水再貼上膠布", "立即用冰塊直接敷喺傷口上面，以最快速度止痛消腫", "立即用流動清涼自來水沖洗傷口至少 10 至 20 分鐘降溫"], "ans": 3, "exp": "牙膏同豉油會鎖住熱力兼惹菌感染，冰塊直接敷會凍傷組織！記住「沖、脫、泡、蓋、送」！"}, {"id": 64, "cat": "safe", "catName": "安全急救與理財", "visual": "💬⚠️ 奇怪 SMS 話包裹地址不詳要付 $5", "q": "你最近無網購，但收到 SMS 話「包裹地址不詳，請點擊連結補付 $5 運費」。呢類短訊最常見嘅真正陷阱係？", "opts": ["對方只係想騙取嗰 $5 蚊小額運費，並無辦法扣取更多金額", "釣魚詐騙網站，騙取你嘅信用卡資料同一次性驗證碼", "只係快遞公司系統誤發，只要撳入去按「取消派送」就唔會扣錢", "只要網站開頭有 `https://` 鎖頭圖案，就可以放心輸入卡號核實"], "ans": 1, "exp": "騙徒用 $5 細數目降低你戒心，一旦你輸入卡號同 OTP，隨時被盜刷幾萬元！"}, {"id": 65, "cat": "safe", "catName": "安全急救與理財", "visual": "🔌🔥 一個拖板插晒暖爐、風筒同電水壺", "q": "冬天好凍，屋企人將暖爐、風筒同電熱水壺全部插喺同一個拖板同時開著。機電署警告咁做極危險，點解？", "opts": ["高耗電發熱電器同時使用，易超負荷過熱起火", "只要拖板上面有獨立開關掣同防雷燈，同時插滿三件其實無問題", "拖板同時供電畀發熱電器會令室內電壓急跌，燒毀屋企總電掣", "三種電器嘅交流電頻率會互相干擾，令暖爐發熱線瞬間爆裂"], "ans": 0, "exp": "暖爐、電水壺、風筒、冷氣等高耗電電器，應盡量獨立插牆身插座，切忌共用一個拖板！"}, {"id": 66, "cat": "safe", "catName": "安全急救與理財", "visual": "🍬😱 食魚蛋鯁親講唔到嘢！", "q": "聯歡會食嘢時有同學突然雙手捉住條頸、面色發青、完全咳唔出聲亦講唔到嘢！呢個係嚴重氣道梗塞，應該點做？", "opts": ["立即遞一大杯暖水叫佢仰頭飲落去，潤滑喉嚨沖走異物", "立即伸手指入佢口中深處盲目摳挖，嘗試直接夾出魚蛋", "立即叫佢大口吞一啖飯或麵包，將卡住嘅魚蛋推落食道", "立即求救打 999，並施以拍背及腹部衝擊法助吐出異物"], "ans": 3, "exp": "完全無法發聲咳嗽時極度危急，吞飯飲水或盲目伸手摳挖只會塞得更死！"}, {"id": 67, "cat": "safe", "catName": "安全急救與理財", "visual": "💳🛒 「低息／免息分期」買新電話", "q": "見到部 $8,000 新電話寫住「超輕鬆分期，每月只需幾百蚊」。理財角度上，決定分期付款前最應該先核實咩？", "opts": ["只要每個月供款低過自己零用錢嘅一半，就一定比一次過付清更划算", "分期期數越長，銀行給予嘅信用評分加分通常越高", "總還款額、有否隱藏手續費或逾期罰息，以及自己每月現金流是否負擔得起", "只要標榜「免息分期」，就算遲咗幾日還款都唔會收取額外利息"], "ans": 2, "exp": "「免息分期」常有行政費，而且一旦逾期還款罰息極高，消費前一定要計清總成本！"}, {"id": 68, "cat": "safe", "catName": "安全急救與理財", "visual": "🔐📱 社交帳號密碼安全", "q": "開新社交媒體或遊戲帳號時，以下邊一種密碼管理習慣最能有效防止帳號被黑客盜用？", "opts": ["為每個重要平台設獨特且較長嘅混合字元密碼，並開啟「雙重認證（2FA）」", "每個月定期更改一次密碼，只要將結尾數字由 1 改做 2 就已經好安全", "用自己英文名加出生日期再加一個感嘆號，既易記又符合複雜度要求", "用一組 12 位複雜密碼但所有網站共用，避免自己記錯而鎖死帳號"], "ans": 0, "exp": "唔好跨平台重用密碼（防「撞庫攻擊」），加上 2FA 雙重認證最穩陣！"}, {"id": 69, "cat": "safe", "catName": "安全急救與理財", "visual": "🏃‍♂️🦶 打籃球落地拗柴（腳踝扭傷）", "q": "體育堂打波落地唔小心拗柴，隻腳踝即刻腫起又痛。受傷後最初 24 至 48 小時內，正確護理方法係？", "opts": ["塗抹大量活絡油或辣椒膏按摩患處，然後直接包實保鮮紙", "先繼續慢慢行路十分鐘「行返鬆」關節，防止韌帶僵硬", "立即用熱毛巾熱敷並大力捽散瘀血，加快血液循環消腫", "休息、隔毛巾冰敷、適度包紮並抬高受傷腳踝"], "ans": 3, "exp": "急性扭傷微絲血管破裂，頭兩日熱敷或大力按壓只會越腫越痛！記住 RICE 原則，嚴重即睇醫生。"}, {"id": 70, "cat": "safe", "catName": "安全急救與理財", "visual": "🚨📞 香港緊急求助熱線", "q": "遇上火警、嚴重意外或有人突然昏倒需要救護車。喺香港，統一報警、消防及救護緊急熱線係邊個號碼？", "opts": ["18222（香港警務處 24 小時緊急報案熱線）", "911（國際通用緊急號碼，香港會自動接駁至消防處）", "999（手提電話無 SIM 卡時亦可撥打 112 自動轉接）", "1823（香港政府 24 小時一站式緊急求助及救援熱線）"], "ans": 2, "exp": "香港緊急求助係 `999`；`1823` 係政府查詢熱線，`18222` 係反詐騙協調中心「防騙易」熱線！"}, {"id": 71, "cat": "safe", "catName": "安全急救與理財", "visual": "🧴⚠️ 清潔廁所溝埋「漂白水＋潔廁液」", "q": "大掃除時有人諗住將「漂白水」同「酸性潔廁液」溝埋一齊洗廁所，以為去污力雙倍！但咁做會發生咩危險化學反應？", "opts": ["兩種清潔劑會發生劇烈放熱反應，令馬桶瓷面瞬間受熱爆裂", "會產生大量易燃氫氣，一旦開著廁所抽氣扇就可能引發氣爆", "兩者酸鹼中和後會變成無效鹽水，雖然無毒但完全洗唔乾淨", "次氯酸鈉遇酸會釋出劇毒「氯氣」，吸入會嚴重灼傷呼吸道甚至致命"], "ans": 3, "exp": "漂白水遇酸釋放毒氣氯氣係家居致命陷阱！每次只可用一種清潔劑，並保持空氣流通！"}, {"id": 72, "cat": "safe", "catName": "安全急救與理財", "visual": "💸🎮 免費手遊嘅「抽卡保底」陷阱", "q": "玩免費手遊抽聖誕限定角色，唔少人明明諗住「只抽一次」，結果為咗「保底」越課越多。以下邊種做法最有助理性控制課金？", "opts": ["設定每月預算上限、取消一鍵付款並冷靜一日再決定", "轉用禮品卡儲值而唔睇消費紀錄，減輕每次課金時嘅心理壓力", "只喺節日限定雙倍機率活動時課金，長遠計可以慳返一半開支", "每次抽唔中就即刻補多一單湊夠「保底」，避免之前投入嘅錢白白浪費"], "ans": 0, "exp": "「已經課咗咁多，唔補埋保底咪蝕晒？」正係典型「沉沒成本」心理陷阱，設好預算同冷靜期最有效！"}, {"id": 73, "cat": "safe", "catName": "安全急救與理財", "visual": "🚴‍♂️🌙 夜晚喺單車徑踩單車", "q": "聖誕假期夜晚去大埔海濱踩單車，根據香港《道路交通條例》，夜晚踩單車必須配備邊組燈光先合規又安全？", "opts": ["車頭亮起黃燈或白燈，車尾只要貼有反光貼紙即可唔使裝燈", "車頭必須亮起白燈，車尾必須亮起紅燈及設有紅色反光體", "車頭亮起紅燈警示對頭車，車尾亮起白燈照明後方路面", "只要單車徑本身有足夠街燈照明，就無強制規定必須開單車燈"], "ans": 1, "exp": "記住「前白後紅」，令對頭車同尾隨單車一眼分辨你嘅行進方向，唔開燈既危險又違法！"}, {"id": 74, "cat": "safe", "catName": "安全急救與理財", "visual": "🛒🏷️ 超市「勁減 $20 兩件」vs 單買 $9.5", "q": "去超市買派對零食，見大字黃牌寫住「特價 $20 兩件」，但旁邊細字標示「單買 $9.5」。精明消費應該留意咩？", "opts": ["特價牌通常已包含會員積分雙倍回贈，所以揀 $20 兩件依然較抵", "收銀機掃描兩件時會自動揀最貴嗰個價錢，所以一定要分兩張單畀錢", "單買兩件其實只需 $19，養成計算「每件／每 100 克單價」嘅習慣先唔會買貴", "大包裝或組合優惠喺法例上必定比單件買平，應該只係店員標錯單價"], "ans": 2, "exp": "商戶促銷組合未必真係平過單買或細包裝，養成望一眼單價同計數習慣就唔會做水魚！"}, {"id": 75, "cat": "safe", "catName": "安全急救與理財", "visual": "💊💧 感冒食藥用咩飲品送服最好？", "q": "傷風感冒食西藥時，藥劑師總係強調最好用「溫開水」送藥，切忌用西柚汁或濃茶。點解？", "opts": ["西柚汁、茶或牛奶中嘅成分可能與藥物產生交互作用，影響藥效或增劇副作用", "西柚汁酸度太高，會將藥丸表面嘅糖衣完全溶解而令口腔發苦", "濃茶入面嘅茶多酚只會抵銷維他命丸功效，對一般退燒感冒藥無影響", "果汁同茶嘅溫度通常偏凍，會令藥丸喺胃入面無法溶解而被直接排出"], "ans": 0, "exp": "西柚汁會抑制肝臟代謝多種藥物嘅酵素，隨時令體內藥量過高好危險！食藥飲溫水最穩陣。"}, {"id": 76, "cat": "safe", "catName": "安全急救與理財", "visual": "🛍️🧾 買衫後想退換點保障自己？", "q": "喺實體鋪買咗件聖誕毛衣，返屋企先發覺唔啱身想退換。喺香港消費，以下邊項講法先係正確？", "opts": ["只要用信用卡付款，就算商戶列明「貨物出門恕不退換」，銀行亦可強制退款", "只要貨品並無減價，消費者喺十四日內一定可以憑電子付款紀錄要求全額退款", "根據香港法例，所有實體商店必須為未開封或未剪牌貨品提供七日無條件退款", "香港並無強制商戶提供無條件退換，買前應問清條款並留單據"], "ans": 3, "exp": "除非貨品本身有品質問題或涉及不良營商手法，否則退換全憑商戶條款，留單據同問清楚好重要！"}, {"id": 77, "cat": "safe", "catName": "安全急救與理財", "visual": "🏠🔥 返屋企聞到濃烈煤氣味！", "q": "一開大門聞到好濃嘅「臭雞蛋」煤氣味！呢個時候以下邊一個動作**最危險、絕對唔可以做**？", "opts": ["保持冷靜，輕手打開窗戶讓空氣流通", "立即關掉煤氣總掣", "立即開燈睇清情況，並開著抽氣扇盡快抽走煤氣", "盡快離開單位，去到室外安全地方先打電話通知煤氣公司或報警"], "ans": 2, "exp": "開關電燈、開抽氣扇甚至喺屋內打電話都可能產生電火花引爆洩漏氣體！切忌掂任何電掣！"}, {"id": 78, "cat": "safe", "catName": "安全急救與理財", "visual": "💰🐷 著名嘅「50 / 30 / 20」理財法則", "q": "聖誕收到零用錢想學好理財，著名嘅「50 / 30 / 20」分配法則，三個比例依次序係代表邊三類用途？", "opts": ["50% 必要開支、30% 儲蓄／投資、20% 緊急備用金", "50% 儲蓄／投資、30% 必要開支、20% 想要消費（娛樂）", "50% 日常飲食、30% 交通與學業、20% 娛樂與儲蓄", "50% 必要開支、30% 想要消費（娛樂）、20% 儲蓄／投資"], "ans": 3, "exp": "先「儲起 20%」再規劃其餘開支，係中四開始建立理財習慣最簡單又實用嘅方法！"}, {"id": 79, "cat": "safe", "catName": "安全急救與理財", "visual": "📱🔊 陌生來電「猜猜我是誰」", "q": "屋企長輩接到陌生來電，對方喊住話「我係你個孫呀，我喺差館要保釋金十萬蚊！」。最正確應對方式係？", "opts": ["叫對方講出你個全名，如果答中就代表真係自己親友出事", "喺電話先問對方「你係咪阿明？」，試探佢係咪答得出屋企地址", "先透過轉數快過數一萬蚊應急，再通知父母去警署了解情況", "立即收線，改用平時儲存嘅號碼親自致電家人核實"], "ans": 3, "exp": "騙徒最擅長順口開河套你講出親友個名！千祈唔好主動講名，即刻收線再親自致電核實！"}, {"id": 80, "cat": "safe", "catName": "安全急救與理財", "visual": "🛗⚠️ 搭升降機突然停電困𨋢", "q": "放學搭𨋢返屋企時突然停電，部𨋢停喺兩層樓中間打唔開門。呢個時候最安全嘅做法係？", "opts": ["合力撬開𨋢門一條細縫透氣，如果距離樓面唔高就盡快爬出去", "嘗試推開𨋢頂緊急逃生蓋板爬出𨋢槽，沿樓層樓梯離開", "按緊急警鐘或對講機聯絡管理處，保持冷靜並遠離𨋢門等待專業救援", "輪流用力拍打𨋢門並喺𨋢內跳動，嘗試令安全掣重設恢復運作"], "ans": 2, "exp": "硬撬𨋢門爬出去極易因為部𨋢突然郁動而發生致命意外！升降機本身有通風設計，安靜等救援最安全。"}, {"id": 81, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🎅🔴 聖誕老人點解著紅白衫？", "q": "19 世紀以前，聖誕老人喺插畫入面著過綠色、啡色甚至藍色袍。後來係邊個品牌由 1931 年起嘅經典廣告，將「紅白胖老伯」形象深入全球民心？", "opts": ["梅西百貨（Macy's）", "可口可樂（Coca-Cola）", "哈洛德百貨（Harrods）", "吉百利朱古力（Cadbury）"], "ans": 1, "exp": "1931 年起可口可樂邀插畫師 Haddon Sundblom 繪製紅白聖誕老人廣告，從此徹底定型全球印象！"}, {"id": 82, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🦌🔴 紅鼻馴鹿魯道夫嘅出身", "q": "聖誕歌成日唱嘅紅鼻馴鹿「魯道夫（Rudolph）」，其實唔係源自古老北歐神話，佢最初係點誕生？", "opts": ["由芬蘭郵政局喺 1950 年代為宣傳聖誕老人村而設計嘅官方吉祥物", "1939 年由美國一間百貨公司文案員創作，用來印製免費派發嘅聖誕宣傳故事書", "19 世紀由英國作家狄更斯喺《聖誕頌歌》番外篇入面寫出來嘅角色", "1940 年代由迪士尼動畫師創作，原本係米奇老鼠聖誕短片嘅配角"], "ans": 1, "exp": "魯道夫係 1939 年美國 Montgomery Ward 百貨公司員工 Robert L. May 創作嘅促銷小故事，點知紅足近百年！"}, {"id": 83, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🎄🏠 點解聖誕樹會用常綠松樹？", "q": "西方傳統喺隆冬時節把常綠松樹或冷杉搬入屋內裝飾，呢個習俗最初嘅文化象徵意義係咩？", "opts": ["因為中世紀歐洲法例規定冬天只准砍伐生長過快嘅針葉樹作柴火", "因為松樹樹脂香氣濃烈，昔日歐洲人用來驅趕屋內冬季害蟲", "因為松樹樹枝呈三角形向天生長，象徵指向伯利恆之星嘅方向", "象徵喺嚴寒萬物凋零嘅冬季入面，依然充滿生機、希望與永恆生命"], "ans": 3, "exp": "古歐洲人喺冬至擺放常綠樹枝提醒大家春天終將回歸，後來喺德國演變成裝飾聖誕樹傳統！"}, {"id": 84, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🍗🇯🇵 日本人聖誕節必排隊食咩？", "q": "歐美人聖誕食火雞，但喺日本，好多家庭竟然會提早幾個星期預訂邊一樣快餐嚟慶祝聖誕節？", "opts": ["KFC 肯德基炸雞", "吉野家特盛和牛丼", "必勝客（Pizza Hut）海鮮薄餅", "麥當勞聖誕限定芝士漢堡"], "ans": 0, "exp": "1974 年日本 KFC 推出「聖誕節就要食肯德基」超成功行銷企劃，從此變成日本獨特聖誕習俗！"}, {"id": 85, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "⚡🖐️ 冬天除毛衣「噼啪」電親自己", "q": "冬天開派對一摸金屬門柄就「啪」一聲被靜電電到縮手！點解冬天特別容易產生靜電？", "opts": ["冬天人體血液循環較慢、皮膚電阻下降，令平時感覺唔到嘅電流變得明顯", "冬天空氣乾燥、水分少，衣物摩擦積聚嘅電荷唔易散走，一掂導體就瞬間放電", "冬天人著嘅羊毛同羽絨衣物本身帶有天然弱電流，磨擦後會放大電壓", "低溫會令金屬門柄嘅導電率上升一倍，所以更易將電荷傳去人體"], "ans": 1, "exp": "小貼士：摸門柄前先用手掌或鎖匙輕觸牆壁放電，同埋搽多啲潤手霜，就可以減少被電親啦！"}, {"id": 86, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🧦🔥 掛聖誕襪喺壁爐邊嘅傳說", "q": "傳說聖誕老人原型「聖尼古拉斯」深夜暗中幫助一戶無錢嫁女嘅窮人家，從煙囪掟咗咩落去，啱啱跌入掛喺火爐邊烘乾嘅長襪入面？", "opts": ["銀色十字架項鍊", "香甜蘋果同核桃", "三塊手工薑餅同蜂蜜", "金幣（金袋）"], "ans": 3, "exp": "傳說聖尼古拉斯為免窮父親受施捨屈辱，深夜從煙囪掟金幣落去，正好跌入掛喺壁爐邊嘅襪！"}, {"id": 87, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "📅🎁 「Boxing Day（拆禮物日）」由來", "q": "12 月 26 日香港公眾假期叫「Boxing Day」，當中個「Boxing」喺歷史上最初其實係指咩？", "opts": ["象徵聖誕節結束，大家將拆完禮物嘅紙盒同裝飾品收拾裝箱嘅日子", "古時郵差會喺 12 月 26 日將全城未派完嘅聖誕包裹一次過集中派送", "昔日英國貴族將裝有食物、金錢或物資嘅「禮盒（Christmas Box）」送給僕人同窮人", "維多利亞時代英國倫敦喺聖誕翌日舉辦傳統慈善拳擊賽籌款"], "ans": 2, "exp": "Boxing Day 同拳擊完全無關，係源自向僕人及基層派發「聖誕禮盒」嘅傳統！"}, {"id": 88, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "⛄☀️ 澳洲人點樣慶祝聖誕節？", "q": "我哋印象中聖誕節係落雪著厚褸，但如果你 12 月 25 日飛去澳洲悉尼，當地人最常見嘅慶祝畫面係？", "opts": ["正值盛夏，戴住聖誕帽著泳衣去沙灘曬太陽、衝浪同海鮮 BBQ", "因為氣候乾燥炎熱，當地政府會改喺每年 7 月冬季先慶祝正式聖誕節", "雖然喺南半球但當地 12 月係雨季，大家多數留喺室內食熱辣辣聖誕布甸", "悉尼 12 月正值初秋涼爽天氣，大家會去郊外賞紅葉同野餐"], "ans": 0, "exp": "澳洲位於南半球，12 月係盛夏高溫季節，沙灘 BBQ 加戴聖誕帽先係正宗澳式聖誕！"}, {"id": 89, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🍲🥢 冬天打邊爐嘅食安陷阱", "q": "聖誕聯歡同班去打邊爐，點解食物安全中心再三強調一定要用「兩對筷子（公筷＋私筷）」分開夾生肉同熟食？", "opts": ["防止生肉上嘅致病菌或寄生蟲經筷子交叉污染已煮熟食物，引致腸胃炎", "避免生肉油脂黐喺自己筷子上面，增加不知不覺間攝取嘅飽和脂肪", "避免生肉血水沾到自己筷子，令食落口嘅蔬菜同丸類帶有腥味", "因為金屬公筷較耐熱，普通木筷長期浸滾湯會釋出漂白劑"], "ans": 0, "exp": "「生熟分開」兼徹底煮熟肉類海鮮，係打邊爐防腸胃炎嘅黃金法則！"}, {"id": 90, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "✉️✨ 聖誕卡寫「Xmas」個 `X` 代表咩？", "q": "寫聖誕卡成日將 Christmas 簡寫做 `Xmas`。有人以為 `X` 係隨便縮寫，其實佢源自古代希臘文，代表咩？", "opts": ["19 世紀美國報紙為了慳版面字數，用英文 `X` 代替 `Cross` 讀音", "源自拉丁文數字 `X`（代表 10），紀念羅馬古曆第十個月嘅節日", "象徵耶穌受難嘅十字架形狀，喺中世紀印刷術出現後開始流行", "希臘字母 Chi（Χ），係「基督（Christos）」一字嘅第一個字母"], "ans": 3, "exp": "`Xmas` 係有幾百年歷史嘅正統簡寫，`Χ` 正係希臘文 Χριστός（Christ）嘅首字母！"}, {"id": 91, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🧥🧅 冬天著衫「洋蔥式穿法」原理", "q": "香港冬天朝早凍、中午暖、課室又焗。點解「洋蔥式分層穿法」往往比「入面著一件薄衫＋外面一件超厚大褸」更保暖？", "opts": ["多層衣服互相摩擦會持續產生微弱熱能，令體溫維持較高水平", "分層著衫可以減少體表皮膚接觸外界冷風嘅總面積，從而保暖", "最內層純棉衫吸滿汗水後，外層大褸可以將水氣鎖住保持皮膚濕潤", "衣物之間能困住多層靜止空氣作為最佳隔熱層，並可隨溫差逐層加減"], "ans": 3, "exp": "靜止空氣係極佳隔熱體！內層排汗、中層保暖、外層防風，入到室內亦唔會熱到出汗冷親！"}, {"id": 92, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "❄️🔬 天然雪花點解幾乎都係六角形？", "q": "聖誕裝飾畫滿唔同圖案嘅雪花，但你有冇發現真實顯微鏡下嘅天然雪花，幾乎全部都呈「六邊對稱（六角形）」？", "opts": ["因為雲層入面嘅微風從六個方向均勻吹拂，將冰粒塑造成六邊形", "因為水分子（H₂O）結冰時，氫鍵令冰晶自然排列成六角形晶格結構", "因為雪花飄落時受地球自轉同空氣阻力影響，邊緣自然裂成六瓣", "其實雪花只喺零下十度以下先係六角形，接近零度時會變成正方形"], "ans": 1, "exp": "水分子嘅氫鍵幾何結構決定咗冰晶天然六角對稱，而每片雪花飄落路徑唔同所以形狀獨一無二！"}, {"id": 93, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🎶🔔 《Jingle Bells》原本唔係聖誕歌？", "q": "全校聖誕聯歡必播《Jingle Bells》，但全首歌竟然完全無提過 Christmas 或 Santa！佢最初其實係為邊個節日創作？", "opts": ["美國感恩節（Thanksgiving）及冬季雪橇聚會", "蘇格蘭除夕夜（Hogmanay）慶祝新年活動", "加拿大冬季嘉年華嘅馬車巡遊比賽", "19 世紀英國維多利亞女王嘅冬季加冕週年慶典"], "ans": 0, "exp": "1857 年 James Lord Pierpont 寫嘅《One Horse Open Sleigh》原本係感恩節雪橇歌，後來變咗全球聖誕名曲！"}, {"id": 94, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🕯️🎂 聖誕經典「樹頭蛋糕（Yule Log）」", "q": "聖誕派對常見用朱古力瑞士卷整成嘅「樹頭蛋糕（Bûche de Noël）」，呢個造型源自歐洲邊個古老冬季傳統？", "opts": ["紀念中世紀歐洲用巨型橡木樹幹搭建聖誕市集長枱嘅習俗", "冬至及聖誕期間喺壁爐燃燒一大塊木頭（Yule Log），祈求來年溫暖好運", "北歐伐木工人喺聖誕夜將當年砍下最後一棵樹嘅樹幹送畀村長", "法國麵包師喺 18 世紀糧食短缺時，用木炭粉混合麵粉烤製節日蛋糕"], "ans": 1, "exp": "後來城市屋企越嚟越少壁爐，19 世紀法國甜品師就將燒木頭習俗變成好味嘅樹頭蛋糕！"}, {"id": 95, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "💋🌿 門框下面掛住嘅「檞寄生（Mistletoe）」", "q": "喺西方聖誕電影入面，男女主角行到掛喺門框嘅「檞寄生」下面往往會面紅尷尬。按西方傳統，企喺檞寄生下面要點做？", "opts": ["要一齊許一個新年願望，然後各自摘走一片綠葉保存", "要即場合唱一句聖誕歌，否則新一年會行衰運", "要親吻對方（Kiss），象徵祝福、和平與好運", "要互相交換身上一件隨身飾物，代表來年友誼長存"], "ans": 2, "exp": "檞寄生源自古老北歐神話與歐洲節日傳統，至今依然係西方聖誕派對嘅經典浪漫橋段！"}, {"id": 96, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🦌❄️ 拉雪橇嘅馴鹿多數係雄定雌？", "q": "聖誕卡上幫聖誕老人拉雪橇嘅馴鹿全部都有一對好威風嘅鹿角。根據動物學事實，12 月底仲有鹿角嘅成年馴鹿多數其實係？", "opts": ["雌雄各半（因為馴鹿唔分性別，一律喺翌年夏天先會換角）", "雄性馴鹿（因為雌性馴鹿天生唔會生鹿角）", "只有未滿兩歲嘅幼年雄鹿先會喺聖誕節期間保留鹿角", "雌性馴鹿（成年雄鹿通常喺 12 月初前已甩角）"], "ans": 3, "exp": "雄性馴鹿喺秋冬交配季後就會甩角，唯獨雌性會留角過冬幫手搵食物，所以魯道夫好可能係「女漢子」！"}, {"id": 97, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🌡️🫧 冬天開超熱水沖涼沖足半個鐘", "q": "氣溫跌到 10 度，有人鍾意開到最熱嘅水沖涼沖好耐。皮膚科醫生點解提醒冬天唔好用過熱嘅水沖太耐？", "opts": ["過熱嘅水會破壞皮膚表層膠原蛋白，沖多幾次就會明顯起皺紋", "高溫水蒸氣會令皮膚毛孔永久擴張，加快皮膚水分喺第二日流失", "過熱嘅水會洗走保護皮脂膜，令皮膚更乾燥痕癢", "熱水會抑制皮膚汗腺運作，令身體喺冬天更容易出現低溫症"], "ans": 2, "exp": "冬天沖涼水溫約 38–40°C（微暖舒適）就夠，抹乾後趁微濕即刻搽潤膚膏最鎖水！"}, {"id": 98, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🌬️😮 凍冰冰喺街呼氣「噴白煙」", "q": "冬天返學喺街頭一呼氣就噴出一團白煙，其實肉眼見到呢團白煙喺物理上係咩狀態嘅物質？", "opts": ["口中呼出嘅水蒸氣遇冷後，直接凝華變成極細小嘅固態小冰晶", "肺部排出嘅高濃度二氧化碳喺低溫下呈現出白色氣體", "口腔內溫暖空氣與外界冷空氣混合時產生嘅光線折射錯覺", "呼出嘅暖濕水蒸氣遇冷空氣，瞬間凝結成極細小嘅液態小水滴"], "ans": 3, "exp": "同天上嘅白雲一樣，你呼出嚟見到嘅「白煙」其實係無數微細嘅液態小水滴！"}, {"id": 99, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🎅🌍 聖誕老人官方故鄉喺邊度？", "q": "如果想寄聖誕信畀聖誕老人又想收到官方蓋印回信，全球最著名、設有「聖誕老人村」同北極圈郵局嘅地方位於邊個國家？", "opts": ["挪威（奧斯陸北部峽灣地區）", "冰島（雷克雅未克北郊）", "芬蘭（拉普蘭區羅瓦涅米 Rovaniemi）", "瑞士（阿爾卑斯山少女峰地區）"], "ans": 2, "exp": "芬蘭北極圈上嘅羅瓦涅米（Rovaniemi）係舉世聞名嘅聖誕老人村，每年收到來自全球幾十萬封信！"}, {"id": 100, "cat": "xmas", "catName": "聖誕與冬季趣味", "visual": "🎉🎄 壓軸冷知識！平安夜嘅英文", "q": "來到第 100 題大結局！英文稱 12 月 24 日做 `Christmas Eve`，請問當中嘅 `Eve` 喺古英文入面其實係邊個字嘅縮寫？", "opts": ["`Evening`（傍晚／前夕，古時日落起即算新一日開始）", "源自聖經人物 `Eve`（夏娃），紀念平安夜嘅特別彌撒", "`Ever`（象徵節日祝福永遠延續落去）", "`Event`（代表迎接大日子前嘅慶祝活動）"], "ans": 0, "exp": "`Eve` 正係 `Evening` 嘅縮寫（同樣仲有 New Year's Eve、All Hallows' Eve／Halloween）！恭喜全級完成 100 題大挑戰，聖誕快樂！🎄✨"}];
+    const CATEGORIES = [{"id": "hk", "name": "香港生活", "emoji": "🏙️", "badge": "bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30"}, {"id": "food", "name": "飲食健康", "emoji": "🍜", "badge": "bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30"}, {"id": "tech", "name": "科技科學", "emoji": "📱", "badge": "bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30"}, {"id": "safe", "name": "安全理財", "emoji": "🛡️", "badge": "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"}, {"id": "xmas", "name": "聖誕冬季", "emoji": "🎄", "badge": "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30"}];
+
+    const CLASS_THEMES = [
+      { mascot: '❤️', sub: '愛', bar: 'from-red-500 to-rose-600', pill: 'bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30', hex: '#ef4444' },
+      { mascot: '📚', sub: '勤', bar: 'from-emerald-500 to-teal-600', pill: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30', hex: '#10b981' },
+      { mascot: '⭐', sub: '仁', bar: 'from-amber-400 to-orange-500', pill: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30', hex: '#f59e0b' },
+      { mascot: '🙏', sub: '敬', bar: 'from-sky-400 to-blue-600', pill: 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30', hex: '#0ea5e9' },
+      { mascot: '💎', sub: '誠', bar: 'from-purple-500 to-fuchsia-600', pill: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30', hex: '#a855f7' }
+    ];
+
+    const STORAGE_KEY = 'plkwcc_f4_life_quiz_v5';
+    const HISTORY_KEY = 'plkwcc_f4_quiz_history_v1';
+
+    function formatTodayDate() {
+      const d = new Date();
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+    }
+
+    function makeClass(name) {
+      return {
+        name, score: 0, streak: 0, maxStreak: 0,
+        answered: 0, correct: 0, lightning: 0, totalCorrectSec: 0,
+        revive: 2, fifty: 2, dbl: 1
+      };
+    }
+
+    function defaultState() {
+      return {
+        schoolName: '保良局胡忠中學・中四級聖誕聯歡',
+        eventDate: formatTodayDate(),
+        classes: [makeClass('4B'), makeClass('4D'), makeClass('4K'), makeClass('4R'), makeClass('4S')],
+        turnIdx: 0,
+        playedIds: [],
+        logs: [], // { seq, qId, catName, className, squad, chosen, ans, ok, elapsed, tier, pts, lifelines, suddenDeath }
+        currentQId: null,
+        phase: 'welcome', // 'welcome' | 'handoff' | 'main' | 'revealed'
+        doubleActive: false,
+        reviveActive: false,
+        reviveTriggered: false,
+        usedLifelinesThisQ: [],
+        eliminatedOpts: [],
+        chosenMainOpt: null,
+        lastOutcome: null,
+        mainTimerSec: 20,
+        targetCount: 50,
+        introCountdown: true,
+        suddenDeath: false,
+        sdClasses: [],
+        sdRound: 1,
+        sdTurnPos: 0,
+        matchSavedId: null,
+        muted: false
+      };
+    }
+
+    let state = loadState();
+    let timerLeft = state.mainTimerSec;
+    let timerRunning = false;
+    let timerHandle = null;
+    let introRunning = false;
+    let podiumRevealStep = 0; // 0: all mystery, 1: 3rd shown, 2: 2nd shown, 3: 1st & awards shown
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.classes) && parsed.classes.length === 5) {
+            const def = defaultState();
+            parsed.classes = parsed.classes.map((c, i) => Object.assign(makeClass(def.classes[i].name), c));
+            return Object.assign(def, parsed);
+          }
+        }
+      } catch (e) {}
+      return defaultState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function saveHistory(arr) {
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, 30))); } catch (e) {}
+    }
+
+    // ========= SPEED TIER & VISUAL FX =========
+    function getSpeedTier() {
+      const elapsed = Math.max(0, state.mainTimerSec - timerLeft);
+      const fastCut = Math.max(3, Math.round(state.mainTimerSec * 0.25)); // 5s when 20s
+      const midCut = Math.max(6, Math.round(state.mainTimerSec * 0.60));  // 12s when 20s
+      if (!state.reviveTriggered && elapsed <= fastCut) {
+        return { label: '⚡ 極速秒殺', pts: 4, tier: 'lightning', pillCls: 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/45' };
+      } else if (elapsed <= midCut) {
+        return { label: '🚀 快速反應', pts: 3, tier: 'fast', pillCls: 'bg-sky-500/20 text-sky-600 dark:text-sky-300 border-sky-500/45' };
+      }
+      return { label: '✅ 標準得分', pts: 2, tier: 'normal', pillCls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/35' };
+    }
+
+    function flashScreen(color = 'rgba(251, 191, 36, 0.45)') {
+      const el = document.getElementById('screenFlash');
+      if (!el) return;
+      el.innerHTML = `<div class="w-full h-full animate-flash" style="background: radial-gradient(circle, ${color}, transparent 75%);"></div>`;
+      setTimeout(() => { if (el) el.innerHTML = ''; }, 700);
+    }
+
+    function triggerStageShake() {
+      const el = document.getElementById('stageCard');
+      if (!el) return;
+      el.classList.remove('animate-shake');
+      void el.offsetWidth;
+      el.classList.add('animate-shake');
+      setTimeout(() => el.classList.remove('animate-shake'), 520);
+    }
+
+    function showHypeBanner(title, subtitle, gradCls = 'from-amber-500 via-orange-500 to-rose-600') {
+      const overlay = document.getElementById('hypeOverlay');
+      if (!overlay) return;
+      overlay.innerHTML = `
+        <div class="animate-hype px-7 py-5 rounded-3xl bg-gradient-to-r ${gradCls} text-white shadow-2xl border-2 border-white/40 text-center max-w-md">
+          <div class="text-2xl sm:text-4xl font-black tracking-tight drop-shadow">${title}</div>
+          ${subtitle ? `<div class="text-sm sm:text-base font-bold mt-1 opacity-95">${subtitle}</div>` : ''}
+        </div>
+      `;
+      setTimeout(() => { if (overlay) overlay.innerHTML = ''; }, 1850);
+    }
+
+    // ========= WEB AUDIO SOUND EFFECTS =========
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (state.muted) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, dur, type = 'sine', vol = 0.14, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + dur);
+    }
+
+    function playCorrect() {
+      playTone(523.25, 0.14, 'triangle', 0.18, 0);
+      playTone(659.25, 0.14, 'triangle', 0.18, 0.09);
+      playTone(783.99, 0.28, 'triangle', 0.22, 0.18);
+    }
+
+    function playLightningWin() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+        playTone(f, 0.2, 'triangle', 0.22, i * 0.06);
+      });
+    }
+
+    function playWrong() {
+      playTone(220, 0.2, 'sawtooth', 0.14, 0);
+      playTone(155, 0.34, 'sawtooth', 0.14, 0.15);
+    }
+
+    function playLifeline() {
+      playTone(587.33, 0.1, 'sine', 0.16, 0);
+      playTone(880, 0.22, 'sine', 0.16, 0.08);
+    }
+
+    function playIntroBeep(isGo = false) {
+      if (isGo) {
+        playTone(880, 0.12, 'triangle', 0.22, 0);
+        playTone(1174.6, 0.24, 'triangle', 0.22, 0.08);
+      } else {
+        playTone(520, 0.1, 'triangle', 0.16, 0);
+      }
+    }
+
+    function playTick(urgent = false) {
+      if (urgent) {
+        // Double-beat heartbeat + urgent high ping
+        playTone(130, 0.08, 'sine', 0.24, 0);
+        playTone(960, 0.05, 'triangle', 0.14, 0);
+        playTone(110, 0.09, 'sine', 0.20, 0.16);
+        playTone(720, 0.05, 'triangle', 0.10, 0.16);
+      } else {
+        // Subtle rhythmic drum pulse
+        playTone(180, 0.04, 'sine', 0.07, 0);
+        playTone(620, 0.04, 'sine', 0.045, 0);
+      }
+    }
+
+    function playDrumroll(durationMs = 950) {
+      const steps = Math.floor(durationMs / 65);
+      for (let i = 0; i < steps; i++) {
+        const freq = 140 + (i / steps) * 160;
+        const vol = 0.07 + (i / steps) * 0.12;
+        playTone(freq, 0.05, 'triangle', vol, (i * 65) / 1000);
+      }
+    }
+
+    function playFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      const times = [0, 0.11, 0.22, 0.34, 0.50, 0.62];
+      notes.forEach((f, i) => playTone(f, i === 5 ? 0.45 : 0.18, 'triangle', 0.22, times[i]));
+    }
+
+    function toggleMute() {
+      state.muted = !state.muted;
+      saveState();
+      renderHeader();
+    }
+
+    // ========= AUTO-START TIMER =========
+    function stopTimer() {
+      timerRunning = false;
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      updateTimerUI();
+    }
+
+    function startTimer() {
+      if (state.phase !== 'main') return;
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      if (timerLeft <= 0) timerLeft = state.mainTimerSec;
+      timerRunning = true;
+      updateTimerUI();
+      timerHandle = setInterval(() => {
+        timerLeft--;
+        if (timerLeft <= 5 && timerLeft > 0) playTick(true);
+        else if (timerLeft > 5) playTick(false);
+        if (timerLeft <= 0) {
+          timerLeft = 0;
+          stopTimer();
+          handleTimeout();
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function handleTimeout() {
+      if (state.phase !== 'main') return;
+      const q = getQuestionById(state.currentQId);
+      const cls = state.classes[state.turnIdx];
+      if (!q) return;
+      state.phase = 'revealed';
+      markPlayed(q.id);
+      cls.answered++;
+      cls.streak = 0;
+      state.lastOutcome = { type: 'timeout', winnerIdx: null, pts: 0 };
+      recordLog(q, cls, null, false, state.mainTimerSec, '⏰ 超時', 0);
+      playWrong();
+      flashScreen('rgba(220, 38, 38, 0.45)');
+      triggerStageShake();
+      saveState();
+      renderAll();
+    }
+
+    function resetTimer(sec) {
+      stopTimer();
+      timerLeft = sec;
+      startTimer();
+    }
+
+    function toggleTimer() {
+      if (state.phase !== 'main') return;
+      if (timerRunning) stopTimer();
+      else startTimer();
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('timerDisplay');
+      const ring = document.getElementById('timerRingCircle');
+      const btn = document.getElementById('timerToggleBtn');
+      const speedPill = document.getElementById('speedTierPill');
+      const stageCard = document.getElementById('stageCard');
+      const vig = document.getElementById('vignetteUrgent');
+      const isUrgent = state.phase === 'main' && timerRunning && timerLeft <= 5 && timerLeft > 0;
+
+      if (stageCard) stageCard.classList.toggle('urgent-stage-pulse', isUrgent);
+      if (vig) vig.classList.toggle('active', isUrgent);
+
+      if (!el) return;
+      const maxSec = state.reviveTriggered ? state.mainTimerSec + 10 : state.mainTimerSec;
+      const frac = Math.max(0, Math.min(1, timerLeft / Math.max(1, maxSec)));
+      el.textContent = `${timerLeft}`;
+      el.className = `font-mono tabular-nums text-sm sm:text-base font-extrabold ${timerLeft <= 5 ? 'text-red-500 animate-pulse' : 'text-[var(--foreground)]'}`;
+      if (ring) {
+        const circumference = 113.1;
+        ring.style.strokeDashoffset = (circumference * (1 - frac)).toFixed(1);
+        ring.setAttribute('stroke', timerLeft <= 5 ? '#ef4444' : '#10b981');
+      }
+      if (btn) btn.textContent = timerRunning ? '⏸ 暫停' : '▶️ 繼續';
+
+      if (speedPill && state.phase === 'main') {
+        const tier = getSpeedTier();
+        const dispPts = state.doubleActive ? tier.pts * 2 : tier.pts;
+        speedPill.className = `px-2.5 py-1 rounded-xl border text-xs font-extrabold whitespace-nowrap transition ${tier.pillCls}`;
+        speedPill.textContent = `${tier.label} +${dispPts}分`;
+      }
+    }
+
+    // ========= GAME FLOW & 3-STUDENT HANDOFF =========
+    function getQuestionById(id) {
+      return QUESTIONS.find(q => q.id === id) || null;
+    }
+
+    function getUnplayed(catId = null) {
+      const played = new Set(state.playedIds);
+      return QUESTIONS.filter(q => !played.has(q.id) && (!catId || q.cat === catId));
+    }
+
+    function setTargetCount(n) {
+      state.targetCount = n;
+      saveState();
+      renderAll();
+    }
+
+    function goToHandoff(advanceTurn = false) {
+      stopTimer();
+      if (state.suddenDeath) {
+        if (advanceTurn) {
+          state.sdTurnPos++;
+          if (state.sdTurnPos >= state.sdClasses.length) {
+            // Check if sudden death resolved the tie
+            const sdScores = state.sdClasses.map(i => state.classes[i].score);
+            const topSd = Math.max(...sdScores);
+            const stillTied = state.sdClasses.filter(i => state.classes[i].score === topSd);
+            if (stillTied.length === 1) {
+              state.suddenDeath = false;
+              saveState();
+              renderAll();
+              openPodiumModal(true);
+              return;
+            } else {
+              state.sdClasses = stillTied;
+              state.sdRound++;
+              state.sdTurnPos = 0;
+            }
+          }
+          state.turnIdx = state.sdClasses[state.sdTurnPos];
+        }
+      } else if (advanceTurn) {
+        state.turnIdx = (state.turnIdx + 1) % 5;
+      }
+
+      if (getUnplayed().length === 0) {
+        if (state.playedIds.length > 0) openPodiumModal(true);
+        return;
+      }
+
+      state.phase = 'handoff';
+      state.currentQId = null;
+      state.doubleActive = false;
+      state.reviveActive = false;
+      state.reviveTriggered = false;
+      state.usedLifelinesThisQ = [];
+      state.eliminatedOpts = [];
+      state.chosenMainOpt = null;
+      state.lastOutcome = null;
+      saveState();
+      renderAll();
+    }
+
+    function run321AndStart(qId) {
+      if (introRunning) return;
+      if (!state.introCountdown) {
+        openQuestionNow(qId);
+        return;
+      }
+      introRunning = true;
+      const ov = document.getElementById('countdownOverlay');
+      const cls = state.classes[state.turnIdx];
+      const theme = CLASS_THEMES[state.turnIdx];
+      const seq = [
+        { txt: '3', color: 'from-amber-400 to-orange-500', go: false },
+        { txt: '2', color: 'from-orange-500 to-red-500', go: false },
+        { txt: '1', color: 'from-red-500 to-rose-600', go: false },
+        { txt: 'GO!', color: 'from-emerald-400 to-teal-500', go: true }
+      ];
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+
+      seq.forEach((step, idx) => {
+        setTimeout(() => {
+          playIntroBeep(step.go);
+          ov.innerHTML = `
+            <div class="text-center space-y-3 select-none">
+              <div class="text-base sm:text-xl font-black text-white/90 tracking-wide">${theme.mascot} ${cls.name}（${theme.sub}）· 第 ${cls.answered + 1} 批（3位代表）準備！</div>
+              <div class="animate-cd-pop text-7xl sm:text-9xl font-black bg-gradient-to-r ${step.color} bg-clip-text text-transparent drop-shadow-2xl">${step.txt}</div>
+            </div>
+          `;
+        }, idx * 430);
+      });
+
+      setTimeout(() => {
+        ov.classList.add('hidden');
+        ov.classList.remove('flex');
+        ov.innerHTML = '';
+        introRunning = false;
+        openQuestionNow(qId);
+      }, seq.length * 430 + 60);
+    }
+
+    function openQuestionNow(qId) {
+      stopTimer();
+      state.currentQId = qId;
+      state.phase = 'main';
+      state.doubleActive = false;
+      state.reviveActive = false;
+      state.reviveTriggered = false;
+      state.usedLifelinesThisQ = [];
+      state.eliminatedOpts = [];
+      state.chosenMainOpt = null;
+      state.lastOutcome = null;
+      timerLeft = state.mainTimerSec;
+      saveState();
+      renderAll();
+      startTimer();
+    }
+
+    function launchSequential() {
+      const unplayed = getUnplayed();
+      if (unplayed.length === 0) {
+        if (state.playedIds.length > 0) openPodiumModal(true);
+        return;
+      }
+      run321AndStart(unplayed[0].id);
+    }
+
+    function launchRandom(catId = null) {
+      const unplayed = getUnplayed(catId);
+      if (unplayed.length === 0) {
+        if (catId) alert('呢個主題嘅 20 題已經全部答完啦！請揀其他主題～');
+        else if (state.playedIds.length > 0) openPodiumModal(true);
+        return;
+      }
+      const pick = unplayed[Math.floor(Math.random() * unplayed.length)];
+      run321AndStart(pick.id);
+    }
+
+    function pickTopicFromBar(catId) {
+      if (state.phase === 'revealed') {
+        goToHandoff(true);
+        return;
+      }
+      if (state.phase === 'welcome') {
+        goToHandoff(false);
+        return;
+      }
+      launchRandom(catId);
+    }
+
+    function selectClassCard(idx) {
+      if (state.suddenDeath && !state.sdClasses.includes(idx)) return;
+      state.turnIdx = idx;
+      saveState();
+      renderScoreboard();
+      renderStage();
+    }
+
+    function adjustScore(idx, delta, ev) {
+      if (ev) ev.stopPropagation();
+      state.classes[idx].score = Math.max(0, state.classes[idx].score + delta);
+      saveState();
+      renderScoreboard();
+    }
+
+    // ========= LIFELINES =========
+    function useRevive() {
+      if (state.phase !== 'main') return;
+      const cls = state.classes[state.turnIdx];
+      if (cls.revive <= 0 || state.reviveActive || state.reviveTriggered) return;
+      cls.revive--;
+      state.reviveActive = true;
+      state.usedLifelinesThisQ.push('復活卡');
+      playLifeline();
+      saveState();
+      renderAll();
+    }
+
+    function useFifty() {
+      if (state.phase !== 'main') return;
+      const cls = state.classes[state.turnIdx];
+      const q = getQuestionById(state.currentQId);
+      if (!q || cls.fifty <= 0 || state.eliminatedOpts.length >= 2) return;
+      cls.fifty--;
+      state.usedLifelinesThisQ.push('刪去法');
+      const wrongs = [0, 1, 2, 3].filter(i => i !== q.ans && !state.eliminatedOpts.includes(i));
+      for (let i = wrongs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [wrongs[i], wrongs[j]] = [wrongs[j], wrongs[i]];
+      }
+      state.eliminatedOpts = [...state.eliminatedOpts, ...wrongs.slice(0, 2)];
+      playLifeline();
+      saveState();
+      renderAll();
+    }
+
+    function useDouble() {
+      if (state.phase !== 'main') return;
+      const cls = state.classes[state.turnIdx];
+      if (cls.dbl <= 0 || state.doubleActive) return;
+      cls.dbl--;
+      state.doubleActive = true;
+      state.usedLifelinesThisQ.push('雙倍卡');
+      playLifeline();
+      saveState();
+      renderAll();
+    }
+
+    // ========= ANSWERING & LOGGING =========
+    function markPlayed(qId) {
+      if (!state.playedIds.includes(qId)) state.playedIds.push(qId);
+    }
+
+    function recordLog(q, cls, chosenIdx, ok, elapsedSec, tierLabel, pts) {
+      const letters = ['A', 'B', 'C', 'D'];
+      state.logs.push({
+        seq: state.logs.length + 1,
+        qId: q.id,
+        catName: q.catName,
+        className: cls.name,
+        squad: cls.answered,
+        chosen: chosenIdx === null ? '超時' : letters[chosenIdx],
+        ans: letters[q.ans],
+        ok,
+        elapsed: elapsedSec,
+        tier: tierLabel,
+        pts,
+        lifelines: state.usedLifelinesThisQ.join('+') || '無',
+        suddenDeath: state.suddenDeath
+      });
+    }
+
+    function pickOption(optIdx) {
+      const q = getQuestionById(state.currentQId);
+      if (!q || state.phase !== 'main') return;
+      if (state.eliminatedOpts.includes(optIdx)) return;
+
+      const cls = state.classes[state.turnIdx];
+      const theme = CLASS_THEMES[state.turnIdx];
+      const elapsedSec = Math.max(1, state.mainTimerSec - timerLeft);
+
+      if (optIdx === q.ans) {
+        stopTimer();
+        state.chosenMainOpt = optIdx;
+        state.phase = 'revealed';
+        markPlayed(q.id);
+
+        const tier = getSpeedTier();
+        const basePts = state.doubleActive ? tier.pts * 2 : tier.pts;
+        cls.answered++;
+        cls.correct++;
+        cls.totalCorrectSec += elapsedSec;
+        if (tier.tier === 'lightning') cls.lightning++;
+        cls.streak = (cls.streak || 0) + 1;
+        if (cls.streak > (cls.maxStreak || 0)) cls.maxStreak = cls.streak;
+
+        const streakBonus = cls.streak >= 3 ? 1 : 0;
+        const totalPts = basePts + streakBonus;
+        cls.score += totalPts;
+
+        recordLog(q, cls, optIdx, true, elapsedSec, tier.label, totalPts);
+
+        state.lastOutcome = {
+          type: 'main_win',
+          winnerIdx: state.turnIdx,
+          pts: totalPts,
+          basePts,
+          streakBonus,
+          streak: cls.streak,
+          tierLabel: tier.label,
+          tier: tier.tier,
+          elapsedSec,
+          doubled: state.doubleActive
+        };
+
+        flashScreen('rgba(251, 191, 36, 0.42)');
+        if (tier.tier === 'lightning' || state.doubleActive || streakBonus > 0) {
+          playLightningWin();
+          launchFireworks(state.doubleActive ? 5 : 3);
+          fireConfetti(state.doubleActive ? 140 : 95);
+          if (state.doubleActive) {
+            showHypeBanner(`⭐ 雙倍暴擊 +${totalPts} 分！`, `${theme.mascot} ${cls.name} ${tier.label}${streakBonus ? ` ＋ 🔥${cls.streak}連勝` : ''}`, 'from-amber-500 via-yellow-500 to-rose-600');
+          } else if (tier.tier === 'lightning') {
+            showHypeBanner(`⚡ 極速秒殺 +${totalPts} 分！`, `${theme.mascot} ${cls.name} 只用 ${elapsedSec} 秒${streakBonus ? ` ＋ 🔥${cls.streak}連勝 +1` : ''}`, 'from-amber-500 via-orange-500 to-red-600');
+          } else if (streakBonus > 0) {
+            showHypeBanner(`🔥 ${cls.streak} 連勝 Combo！`, `${theme.mascot} ${cls.name} 額外 +1 分（合共 +${totalPts} 分）`, 'from-orange-500 via-red-500 to-rose-600');
+          }
+        } else {
+          playCorrect();
+          launchFireworks(2);
+          fireConfetti(60);
+        }
+      } else if (state.reviveActive) {
+        state.reviveActive = false;
+        state.reviveTriggered = true;
+        state.eliminatedOpts = [...state.eliminatedOpts, optIdx];
+        timerLeft += 10;
+        playLifeline();
+        flashScreen('rgba(56, 189, 248, 0.35)');
+        saveState();
+        renderAll();
+        if (!timerRunning) startTimer();
+        return;
+      } else {
+        stopTimer();
+        state.chosenMainOpt = optIdx;
+        state.phase = 'revealed';
+        markPlayed(q.id);
+        cls.answered++;
+        cls.streak = 0;
+        recordLog(q, cls, optIdx, false, elapsedSec, '❌ 答錯', 0);
+        state.lastOutcome = { type: 'wrong', winnerIdx: null, pts: 0 };
+        playWrong();
+        flashScreen('rgba(220, 38, 38, 0.42)');
+        triggerStageShake();
+      }
+      saveState();
+      renderAll();
+    }
+
+    // ========= SPECIAL AWARDS & RANKING =========
+    function computeRankAndAwards(classesArr) {
+      const ranked = classesArr
+        .map((c, idx) => ({
+          ...c,
+          idx,
+          theme: CLASS_THEMES[idx],
+          acc: c.answered > 0 ? Math.round((c.correct / c.answered) * 100) : 0,
+          avgSec: c.correct > 0 ? +(c.totalCorrectSec / c.correct).toFixed(1) : null
+        }))
+        .sort((a, b) => b.score - a.score || b.correct - a.correct || b.lightning - a.lightning);
+
+      const withCorrect = ranked.filter(c => c.correct > 0);
+      const withAnswered = ranked.filter(c => c.answered > 0);
+
+      const speedKing = withCorrect.length
+        ? [...withCorrect].sort((a, b) => b.lightning - a.lightning || a.avgSec - b.avgSec)[0]
+        : null;
+      const streakKing = ranked.filter(c => c.maxStreak >= 2).sort((a, b) => b.maxStreak - a.maxStreak || b.score - a.score)[0] || null;
+      const sniperKing = withAnswered.length
+        ? [...withAnswered].sort((a, b) => b.acc - a.acc || b.correct - a.correct)[0]
+        : null;
+
+      const topScore = ranked[0].score;
+      const tiedTop = topScore > 0 ? ranked.filter(c => c.score === topScore) : [];
+
+      return { ranked, speedKing, streakKing, sniperKing, tiedTop };
+    }
+
+    // ========= RENDERING =========
+    function renderHeader() {
+      const done = state.playedIds.length;
+      const round = Math.floor(done / 5) + 1;
+      document.getElementById('schoolBannerTag').textContent = `${state.schoolName}（${state.eventDate}）`;
+      document.getElementById('progressBadge').textContent = `已完成 ${done} / ${state.targetCount} 題`;
+      document.getElementById('roundBadge').textContent = state.suddenDeath ? `⚡ 加時第 ${state.sdRound} 輪` : `第 ${round} 輪`;
+      document.getElementById('muteBtn').textContent = state.muted ? '🔇' : '🔊';
+      document.getElementById('sdHeaderBadge').classList.toggle('hidden', !state.suddenDeath);
+      const podiumBtn = document.getElementById('podiumBtn');
+      if (podiumBtn) podiumBtn.classList.toggle('hidden', done === 0);
+    }
+
+    function renderScoreboard() {
+      const maxScore = Math.max(...state.classes.map(c => c.score));
+      const container = document.getElementById('scoreboardGrid');
+      container.innerHTML = state.classes.map((cls, idx) => {
+        const theme = CLASS_THEMES[idx];
+        const isTurn = idx === state.turnIdx && state.phase !== 'welcome';
+        const isLeader = maxScore > 0 && cls.score === maxScore;
+        const streak = cls.streak || 0;
+        const dimmedSD = state.suddenDeath && !state.sdClasses.includes(idx);
+
+        const cardStateCls = isTurn
+          ? 'active-turn-card'
+          : dimmedSD
+          ? 'border-[var(--border)] opacity-45'
+          : 'border-[var(--border)] hover:-translate-y-0.5';
+
+        const statusPill = isTurn
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-red-600 text-white shadow-xs">${state.phase === 'handoff' ? '👥 換人中' : '🎯 作答中'}</span>`
+          : isLeader
+          ? `<span class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">👑 領先</span>`
+          : '';
+
+        const streakBadge = streak >= 2
+          ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-orange-500/20 to-red-500/20 text-orange-600 dark:text-orange-400 border border-orange-500/35 whitespace-nowrap"><span class="animate-fire">🔥</span>${streak}連勝</span>`
+          : '';
+
+        return `
+          <div onclick="selectClassCard(${idx})" class="bg-[var(--card)] border-2 ${cardStateCls} rounded-2xl overflow-hidden transition-all duration-200 cursor-pointer select-none shadow-sm flex flex-col justify-between">
+            <div class="h-1.5 w-full bg-gradient-to-r ${theme.bar}"></div>
+            <div class="p-3 flex flex-col justify-between gap-2 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <div class="flex items-center gap-1 min-w-0">
+                  <span class="text-base leading-none">${theme.mascot}</span>
+                  <span class="text-base sm:text-lg font-black tracking-tight truncate">${cls.name}</span>
+                  <span class="text-[11px] font-bold text-[var(--muted-foreground)]">(${theme.sub})</span>
+                </div>
+                ${statusPill}
+              </div>
+
+              <div class="flex items-end justify-between gap-1">
+                <div class="flex items-baseline gap-1.5 flex-wrap">
+                  <span class="text-3xl sm:text-4xl font-black font-mono tabular-nums tracking-tight leading-none">${cls.score}</span>
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">分</span>
+                  ${streakBadge}
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="adjustScore(${idx}, -1, event)" class="w-6 h-6 rounded-lg bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] text-xs font-bold hover:border-red-500/50 cursor-pointer transition" title="減1分">−</button>
+                  <button onclick="adjustScore(${idx}, 1, event)" class="w-6 h-6 rounded-lg bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] text-xs font-bold hover:border-emerald-500/50 cursor-pointer transition" title="加1分">+</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-1 pt-1.5 border-t border-[var(--border)] text-[11px] font-semibold">
+                <span title="已完成批數" class="text-[var(--muted-foreground)]">👥${cls.answered}批</span>
+                <div class="flex items-center gap-1">
+                  <span title="復活卡" class="px-1 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] ${cls.revive === 0 ? 'opacity-30 line-through' : ''}">🛡️${cls.revive}</span>
+                  <span title="刪去法" class="px-1 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] ${cls.fifty === 0 ? 'opacity-30 line-through' : ''}">✂️${cls.fifty}</span>
+                  <span title="雙倍分卡" class="px-1 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] ${cls.dbl === 0 ? 'opacity-30 line-through' : ''}">⭐${cls.dbl}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTopicBar() {
+      const container = document.getElementById('topicBar');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const rem = getUnplayed(cat.id).length;
+        return `
+          <button onclick="pickTopicFromBar('${cat.id}')" ${rem === 0 ? 'disabled' : ''} class="px-3 py-1 rounded-full text-xs font-bold border whitespace-nowrap transition cursor-pointer ${cat.badge} ${rem === 0 ? 'opacity-35 cursor-not-allowed' : 'hover:scale-105'}">
+            ${cat.emoji} ${cat.name} <span class="opacity-80 font-mono">(${rem}/20)</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStage() {
+      const stage = document.getElementById('stageCard');
+      const activeCls = state.classes[state.turnIdx];
+      const activeTheme = CLASS_THEMES[state.turnIdx];
+
+      // 1. WELCOME SCREEN
+      if (state.phase === 'welcome') {
+        stage.classList.remove('urgent-stage-pulse');
+        document.getElementById('vignetteUrgent')?.classList.remove('active');
+        const classPills = state.classes.map((c, i) => `
+          <span class="px-3 py-1.5 rounded-full text-sm font-extrabold border shadow-xs ${CLASS_THEMES[i].pill}">
+            ${CLASS_THEMES[i].mascot} ${c.name}（${CLASS_THEMES[i].sub}）
+          </span>
+        `).join('');
+
+        const targetBtns = [25, 50, 100].map(n => `
+          <button onclick="setTargetCount(${n})" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer ${state.targetCount === n ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-amber-500/50'}">
+            ${n} 題（每班 ${n / 5} 批代表）
+          </button>
+        `).join('');
+
+        stage.innerHTML = `
+          <div class="my-auto py-4 sm:py-6 text-center space-y-5 max-w-3xl mx-auto animate-pop">
+            <div class="inline-flex items-center gap-3 text-4xl sm:text-5xl animate-float"><span>🎄</span><span>🎅</span><span>🦌</span><span>🎁</span><span>⛄</span></div>
+
+            <div class="space-y-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-600 dark:text-amber-400 tracking-wide">${state.schoolName}</div>
+              <h2 class="text-2xl sm:text-4xl font-black tracking-tight">生活百科大挑戰</h2>
+              <p class="text-sm sm:text-base text-[var(--muted-foreground)]">100 題日常生活情景與畫面聯想 · 每班輪派 3 位代表上陣 · 鬥快鬥準鬥連勝！</p>
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1.5">${classPills}</div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs sm:text-sm">
+              <div class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="text-sm sm:text-base font-extrabold">👥 每班 3 人輪換制</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">不用上台！每班由<b>台下第一排 3 位同學</b>答 1 題，答完即換另外 3 人坐第一排！設有換人預備幕唔怕扣走時間。</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="text-sm sm:text-base font-extrabold">⚡ 極速階梯＋🔥連勝</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">5 秒內 <b class="text-amber-600 dark:text-amber-400">+4</b>、12 秒內 <b class="text-sky-600 dark:text-sky-400">+3</b>、其餘 <b class="text-emerald-600 dark:text-emerald-400">+2</b>；3 連勝起每題再 <b class="text-orange-600 dark:text-orange-400">+1</b>！不設補答。</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="text-sm sm:text-base font-extrabold">🎁 三大錦囊＋💾存成績</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">配備 <b>🛡️復活卡×2</b>、<b>✂️刪去法×2</b>、<b>⭐雙倍卡×1</b>；賽後懸念頒獎＋下載 PNG/CSV 成績單！</p>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div class="text-xs font-bold text-[var(--muted-foreground)]">揀選本場目標題數（亦可隨時提早結束頒獎）：</div>
+              <div class="flex flex-wrap items-center justify-center gap-2">${targetBtns}</div>
+            </div>
+
+            <div class="pt-1">
+              <button onclick="goToHandoff(false)" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 text-white font-black text-base sm:text-lg hover:opacity-95 hover:scale-[1.02] transition shadow-xl cursor-pointer">
+                🚀 正式開賽！請 4B 第一批 3 位同學預備
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. 3-STUDENT ROTATION HANDOFF SCREEN
+      if (state.phase === 'handoff') {
+        stage.classList.remove('urgent-stage-pulse');
+        document.getElementById('vignetteUrgent')?.classList.remove('active');
+        const squadNum = activeCls.answered + 1;
+        const isSwap = squadNum > 1;
+        const remainingPool = getUnplayed().length;
+
+        stage.innerHTML = `
+          <div class="my-auto py-5 sm:py-8 text-center space-y-6 max-w-2xl mx-auto animate-pop">
+            ${state.suddenDeath ? `
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600 text-white font-black text-sm shadow-md animate-pulse">
+                ⚡ 突然死亡加時賽・第 ${state.sdRound} 輪（同分一戰定勝負！）
+              </div>
+            ` : ''}
+
+            <div class="space-y-3">
+              <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br ${activeTheme.bar} text-white text-4xl shadow-lg animate-float">
+                ${activeTheme.mascot}
+              </div>
+              <div class="space-y-1">
+                <div class="text-xs sm:text-sm font-extrabold text-[var(--muted-foreground)] uppercase tracking-widest">
+                  👥 換人預備幕・未開始計時
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-black tracking-tight">
+                  請 <span class="underline decoration-4 decoration-amber-500">${activeCls.name}（${activeTheme.sub}）</span> 台下第一排 3 位同學就位！
+                </h2>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <span class="px-4 py-1.5 rounded-full text-sm font-extrabold border ${activeTheme.pill}">
+                  💺 第 ${squadNum} 批第一排 3 人代表
+                </span>
+                ${isSwap ? `
+                  <span class="px-4 py-1.5 rounded-full text-sm font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40">
+                    🔄 記得換另外 3 位新代表坐第一排！
+                  </span>
+                ` : ''}
+                ${activeCls.streak >= 2 ? `
+                  <span class="px-4 py-1.5 rounded-full text-sm font-extrabold bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/40">
+                    <span class="animate-fire">🔥</span> 目前 ${activeCls.streak} 連勝中！
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto text-xs sm:text-sm">
+              <div class="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)] text-xs">目前分數</div>
+                <div class="text-2xl font-black font-mono">${activeCls.score}</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)] text-xs">剩餘錦囊</div>
+                <div class="text-sm font-extrabold mt-1">🛡️${activeCls.revive} ✂️${activeCls.fifty} ⭐${activeCls.dbl}</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)] text-xs">剩餘題庫</div>
+                <div class="text-2xl font-black font-mono">${remainingPool}</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button onclick="launchSequential()" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 text-white font-black text-base sm:text-lg hover:opacity-95 hover:scale-[1.02] transition shadow-xl cursor-pointer">
+                🎬 代表就位！順序出題
+              </button>
+              <button onclick="launchRandom(null)" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-base sm:text-lg hover:opacity-95 hover:scale-[1.02] transition shadow-xl cursor-pointer">
+                🎲 代表就位！隨機抽題
+              </button>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">（亦可以直接點擊上方「🎯 按主題出題」為 ${activeCls.name} 抽指定主題，或按 Enter 鍵即時開題）</p>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. QUESTION STAGE ('main' or 'revealed')
+      const q = getQuestionById(state.currentQId);
+      const cat = CATEGORIES.find(c => c.id === q.cat) || CATEGORIES[0];
+      const letters = ['A', 'B', 'C', 'D'];
+      const isMain = state.phase === 'main';
+      const isRevealed = state.phase === 'revealed';
+      const curTier = getSpeedTier();
+      const dispPts = state.doubleActive ? curTier.pts * 2 : curTier.pts;
+      const squadLabel = isRevealed ? activeCls.answered : activeCls.answered + 1;
+
+      let statusBanners = [];
+      if (state.suddenDeath) {
+        statusBanners.push(`
+          <div class="px-4 py-2 rounded-2xl bg-red-600/15 border border-red-500/45 text-red-600 dark:text-red-400 font-black text-xs sm:text-sm text-center">
+            ⚡ 突然死亡加時賽・第 ${state.sdRound} 輪 — ${activeTheme.mascot} ${activeCls.name} 關鍵一題！
+          </div>
+        `);
+      }
+      if (state.doubleActive && isMain) {
+        statusBanners.push(`
+          <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/20 to-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-300 font-extrabold text-sm sm:text-base text-center animate-pop">
+            ⭐ ${activeTheme.mascot} ${activeCls.name} 已啟動「雙倍分卡」！本題速度分數直接 ×2（極速最高奪 +8 分）！
+          </div>
+        `);
+      }
+      if (state.reviveActive && isMain) {
+        statusBanners.push(`
+          <div class="px-4 py-2.5 rounded-2xl bg-sky-500/15 border border-sky-500/40 text-sky-700 dark:text-sky-300 font-extrabold text-sm sm:text-base text-center animate-pop">
+            🛡️ ${activeTheme.mascot} ${activeCls.name} 已啟動「復活卡」！首次揀錯可自動復活並加時 10 秒再選一次！
+          </div>
+        `);
+      } else if (state.reviveTriggered && isMain) {
+        statusBanners.push(`
+          <div class="px-4 py-2.5 rounded-2xl bg-indigo-500/15 border border-indigo-500/45 text-indigo-700 dark:text-indigo-300 font-extrabold text-sm sm:text-base text-center animate-pop">
+            🛡️ 復活卡發動成功！已劃走錯誤選項並加時 10 秒，${activeCls.name} 請把握最後機會再選一次！
+          </div>
+        `);
+      }
+      const statusBanner = statusBanners.join('');
+
+      const optionsHTML = q.opts.map((optText, i) => {
+        const isElim = state.eliminatedOpts.includes(i);
+        const isCorrect = i === q.ans;
+        let cardCls = 'bg-[var(--background)] border-[var(--border)] hover:border-red-500/60 hover:-translate-y-0.5 hover:shadow-md cursor-pointer';
+        let badgeCls = 'bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]';
+
+        if (isRevealed) {
+          if (isCorrect) {
+            cardCls = 'bg-emerald-500/15 border-emerald-500 ring-2 ring-emerald-500/35 shadow-md';
+            badgeCls = 'bg-emerald-600 text-white border-emerald-600';
+          } else if (i === state.chosenMainOpt) {
+            cardCls = 'bg-red-500/10 border-red-500/50 opacity-70';
+            badgeCls = 'bg-red-600 text-white border-red-600';
+          } else {
+            cardCls = 'bg-[var(--background)] border-[var(--border)] opacity-40';
+          }
+        } else if (isElim) {
+          cardCls = 'bg-[var(--background)] border-[var(--border)] opacity-25 line-through cursor-not-allowed';
+        }
+
+        return `
+          <button onclick="pickOption(${i})" ${isRevealed || isElim ? 'disabled' : ''} class="text-left p-4 rounded-2xl border-2 transition-all duration-150 flex items-start gap-3.5 ${cardCls}">
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center font-black text-base shrink-0 shadow-xs ${badgeCls}">${letters[i]}</span>
+            <span class="text-base sm:text-lg font-semibold leading-snug pt-1">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      let bottomArea = '';
+      if (isRevealed) {
+        let outcomeTitle = '';
+        let outcomeBg = '';
+        if (state.lastOutcome?.type === 'main_win') {
+          const o = state.lastOutcome;
+          const w = state.classes[o.winnerIdx];
+          const wt = CLASS_THEMES[o.winnerIdx];
+          const parts = [`${o.tierLabel}${o.doubled ? ' ×2' : ''} (+${o.basePts})`];
+          if (o.streakBonus > 0) parts.push(`🔥 ${o.streak}連勝 (+${o.streakBonus})`);
+          outcomeTitle = `🎉 ${wt.mascot} ${w.name}（第${squadLabel}批3人）答啱奪 +${o.pts} 分！ <span class="text-xs sm:text-sm font-bold opacity-85 ml-1">【${parts.join(' ＋ ')} · 耗時 ${o.elapsedSec}s】</span>`;
+          outcomeBg = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300';
+        } else if (state.lastOutcome?.type === 'timeout') {
+          outcomeTitle = `⏰ 時間到！正確答案係 ${letters[q.ans]}，唔扣分（連勝歸零），下次快啲拍板！`;
+          outcomeBg = 'bg-red-500/10 border-red-500/35 text-red-700 dark:text-red-300';
+        } else {
+          outcomeTitle = `😅 差少少！正確答案係 ${letters[q.ans]}，唔扣分（連勝歸零），下批同學再接再厲！`;
+          outcomeBg = 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)]';
+        }
+
+        const reachedTarget = !state.suddenDeath && state.playedIds.length >= state.targetCount;
+        const noMoreQ = getUnplayed().length === 0;
+        const nextIdx = state.suddenDeath
+          ? state.sdClasses[(state.sdTurnPos + 1) % state.sdClasses.length]
+          : (state.turnIdx + 1) % 5;
+
+        bottomArea = `
+          <div class="space-y-3 pt-2 animate-pop">
+            <div class="p-4 rounded-2xl border-2 ${outcomeBg} space-y-1.5 shadow-xs">
+              <div class="font-black text-base sm:text-lg">${outcomeTitle}</div>
+              <p class="text-sm sm:text-base opacity-95 leading-relaxed">💡 <b>趣味解說：</b>${q.exp}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                已完成：<b>${state.playedIds.length} / ${state.targetCount}</b> 題｜下一位輪到：<b class="text-[var(--foreground)]">${CLASS_THEMES[nextIdx].mascot} ${state.classes[nextIdx].name}（換新 3 人）</b>
+              </span>
+              <div class="flex flex-wrap items-center gap-2">
+                ${(reachedTarget || noMoreQ) && !state.suddenDeath ? `
+                  <button onclick="openPodiumModal(true)" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white font-black text-base hover:opacity-95 transition shadow-lg cursor-pointer">
+                    🏆 目標題數完成！進入懸念頒獎台！
+                  </button>
+                  ${!noMoreQ ? `
+                    <button onclick="state.targetCount = Math.min(100, state.targetCount + 25); goToHandoff(true);" class="px-4 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-bold cursor-pointer">
+                      ➕ 加玩多 25 題
+                    </button>
+                  ` : ''}
+                ` : `
+                  <button onclick="goToHandoff(true)" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white font-black text-sm sm:text-base hover:opacity-95 transition shadow-md cursor-pointer">
+                    👥 換人！請 ${state.classes[nextIdx].name} 派新 3 位代表 ➜
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const reviveDisabled = !isMain || activeCls.revive <= 0 || state.reviveActive || state.reviveTriggered;
+        const fiftyDisabled = !isMain || activeCls.fifty <= 0 || state.eliminatedOpts.length >= 2;
+        const dblDisabled = !isMain || activeCls.dbl <= 0 || state.doubleActive;
+
+        bottomArea = `
+          <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-[var(--muted-foreground)]">${activeTheme.mascot} ${activeCls.name} 錦囊：</span>
+              <button onclick="useRevive()" ${reviveDisabled ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${reviveDisabled ? 'opacity-30 cursor-not-allowed bg-[var(--secondary)] border-[var(--border)]' : 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/35 hover:bg-sky-500/25 cursor-pointer'}">
+                🛡️ 復活卡 (${activeCls.revive})
+              </button>
+              <button onclick="useFifty()" ${fiftyDisabled ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${fiftyDisabled ? 'opacity-30 cursor-not-allowed bg-[var(--secondary)] border-[var(--border)]' : 'bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/35 hover:bg-violet-500/25 cursor-pointer'}">
+                ✂️ 刪去法 (${activeCls.fifty})
+              </button>
+              <button onclick="useDouble()" ${dblDisabled ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${dblDisabled ? 'opacity-30 cursor-not-allowed bg-[var(--secondary)] border-[var(--border)]' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35 hover:bg-amber-500/25 cursor-pointer'}">
+                ⭐ 雙倍卡 (${activeCls.dbl})
+              </button>
+            </div>
+            <button onclick="launchRandom(null)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-85 cursor-pointer">
+              🔀 換另一題
+            </button>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono font-extrabold text-xs sm:text-sm">Q${q.id}</span>
+              <span class="px-3 py-1 rounded-xl border text-xs sm:text-sm font-bold ${cat.badge}">${cat.emoji} ${q.catName}</span>
+              <span class="px-3 py-1 rounded-xl border text-xs sm:text-sm font-extrabold ${activeTheme.pill}">
+                ${activeTheme.mascot} ${activeCls.name} · 第${squadLabel}批 (3人)
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 bg-[var(--background)] border border-[var(--border)] rounded-2xl px-3 py-1.5 flex-wrap">
+              ${isMain ? `<span id="speedTierPill" class="px-2.5 py-1 rounded-xl border text-xs font-extrabold whitespace-nowrap transition ${curTier.pillCls}">${curTier.label} +${dispPts}分</span>` : ''}
+              <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+                <svg class="w-10 h-10 -rotate-90" viewBox="0 0 44 44">
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="4"/>
+                  <circle id="timerRingCircle" cx="22" cy="22" r="18" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s linear;"/>
+                </svg>
+                <span id="timerDisplay" class="absolute font-mono tabular-nums text-sm font-extrabold">${timerLeft}</span>
+              </div>
+              <button id="timerToggleBtn" onclick="toggleTimer()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--card)] border border-[var(--border)] hover:opacity-85 cursor-pointer transition">
+                ${timerRunning ? '⏸ 暫停' : '▶️ 繼續'}
+              </button>
+              <button onclick="resetTimer(state.mainTimerSec)" class="px-2 py-1.5 rounded-xl text-xs font-bold bg-[var(--card)] border border-[var(--border)] hover:opacity-80 cursor-pointer" title="重設計時">
+                ↺
+              </button>
+            </div>
+          </div>
+
+          ${statusBanner}
+
+          <div class="p-5 sm:p-6 rounded-2xl bg-[var(--background)] scene-hero-bg border border-[var(--border)] space-y-3.5 shadow-inner">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-extrabold tracking-wide shadow-xs shrink-0">🎬 畫面提示</span>
+              <div class="text-3xl sm:text-4xl font-extrabold tracking-wide leading-tight">${q.visual}</div>
+            </div>
+            <p class="text-lg sm:text-2xl lg:text-[26px] font-extrabold leading-relaxed tracking-tight">${q.q}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${optionsHTML}</div>
+        </div>
+
+        <div class="mt-4">${bottomArea}</div>
+      `;
+      updateTimerUI();
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderScoreboard();
+      renderTopicBar();
+      renderStage();
+    }
+
+    // ========= SUSPENSEFUL PODIUM & SUDDEN DEATH =========
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openPodiumModal(resetReveal = false) {
+      stopTimer();
+      if (resetReveal) podiumRevealStep = 0;
+      document.getElementById('podiumSchoolMeta').textContent = `${state.schoolName}・${state.eventDate}`;
+      renderPodiumContent();
+      openModal('podiumModal');
+    }
+
+    function advancePodiumReveal() {
+      if (podiumRevealStep >= 3) return;
+      if (podiumRevealStep === 0) {
+        playDrumroll(650);
+        setTimeout(() => {
+          podiumRevealStep = 1;
+          playCorrect();
+          fireConfetti(45);
+          renderPodiumContent();
+        }, 680);
+      } else if (podiumRevealStep === 1) {
+        playDrumroll(750);
+        setTimeout(() => {
+          podiumRevealStep = 2;
+          playCorrect();
+          fireConfetti(65);
+          renderPodiumContent();
+        }, 780);
+      } else if (podiumRevealStep === 2) {
+        playDrumroll(1150);
+        setTimeout(() => {
+          podiumRevealStep = 3;
+          playFanfare();
+          launchFireworks(6);
+          fireConfetti(180);
+          flashScreen('rgba(251, 191, 36, 0.5)');
+          autoSaveMatchToHistory();
+          renderPodiumContent();
+        }, 1200);
+      }
+    }
+
+    function revealAllPodium() {
+      podiumRevealStep = 3;
+      playFanfare();
+      launchFireworks(4);
+      fireConfetti(140);
+      autoSaveMatchToHistory();
+      renderPodiumContent();
+    }
+
+    function startSuddenDeath() {
+      const { tiedTop } = computeRankAndAwards(state.classes);
+      if (tiedTop.length < 2) return;
+      if (getUnplayed().length < tiedTop.length) {
+        alert('剩餘未答題目不足以進行加時賽！');
+        return;
+      }
+      state.suddenDeath = true;
+      state.sdClasses = tiedTop.map(c => c.idx);
+      state.sdRound = 1;
+      state.sdTurnPos = 0;
+      state.turnIdx = state.sdClasses[0];
+      state.matchSavedId = null;
+      closeModal('podiumModal');
+      goToHandoff(false);
+    }
+
+    function renderPodiumContent() {
+      const { ranked, speedKing, streakKing, sniperKing, tiedTop } = computeRankAndAwards(state.classes);
+      const quickBtn = document.getElementById('revealAllQuickBtn');
+      if (quickBtn) quickBtn.classList.toggle('hidden', podiumRevealStep >= 3);
+
+      const slots = [
+        { pos: 0, item: ranked[1], label: '2nd', medal: '🥈', height: 'h-24', minStep: 2, grad: 'from-slate-400/25 to-slate-500/10 border-slate-400/45' },
+        { pos: 1, item: ranked[0], label: '1st', medal: '👑', height: 'h-32', minStep: 3, grad: 'from-amber-400/35 to-yellow-500/15 border-amber-400/70' },
+        { pos: 2, item: ranked[2], label: '3rd', medal: '🥉', height: 'h-20', minStep: 1, grad: 'from-orange-500/25 to-amber-700/10 border-orange-500/45' }
+      ];
+
+      const podiumHTML = `
+        <div class="grid grid-cols-3 items-end gap-3 pt-2">
+          ${slots.map(s => {
+            const shown = podiumRevealStep >= s.minStep;
+            const c = s.item;
+            return `
+              <div class="flex flex-col items-center text-center">
+                ${shown ? `
+                  <div class="text-3xl mb-1 animate-pop">${s.medal}</div>
+                  <div class="text-base sm:text-xl font-black animate-pop">${c.theme.mascot} ${c.name}</div>
+                  <div class="text-xl sm:text-2xl font-black font-mono tabular-nums mb-2 animate-pop">${c.score} 分</div>
+                ` : `
+                  <div class="text-3xl mb-1 opacity-55">🎁</div>
+                  <div class="text-base sm:text-lg font-black text-[var(--muted-foreground)] animate-mystery">??? 班</div>
+                  <div class="text-lg font-black font-mono text-[var(--muted-foreground)] mb-2">-- 分</div>
+                `}
+                <div class="w-full ${s.height} rounded-t-2xl border-t-2 border-x bg-gradient-to-b ${s.grad} flex items-center justify-center font-black text-2xl">
+                  ${s.label}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const restHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${ranked.slice(3).map((c, i) => `
+            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black text-[var(--muted-foreground)]">#${i + 4}</span>
+                <span class="font-extrabold text-sm sm:text-base">${c.theme.mascot} ${c.name}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">(${c.correct}/${c.answered}題)</span>
+              </div>
+              <span class="font-mono tabular-nums font-black text-base sm:text-lg">${c.score} 分</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const awardsHTML = podiumRevealStep >= 3 ? `
+        <div class="space-y-2 animate-pop">
+          <div class="text-xs font-extrabold text-[var(--muted-foreground)] uppercase tracking-wider">🏅 本場趣味特別大獎</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+            <div class="p-3 rounded-2xl bg-amber-500/12 border border-amber-500/35">
+              <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300">⚡ 極速反應王</div>
+              <div class="text-lg font-black mt-0.5">${speedKing ? `${speedKing.theme.mascot} ${speedKing.name}` : '從缺'}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${speedKing ? `極速 ${speedKing.lightning} 次｜均速 ${speedKing.avgSec}s` : '尚無答對紀錄'}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-orange-500/12 border border-orange-500/35">
+              <div class="text-xs font-extrabold text-orange-600 dark:text-orange-400">🔥 連勝火神獎</div>
+              <div class="text-lg font-black mt-0.5">${streakKing ? `${streakKing.theme.mascot} ${streakKing.name}` : '從缺'}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${streakKing ? `最長 ${streakKing.maxStreak} 連勝` : '未達 2 連勝'}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-emerald-500/12 border border-emerald-500/35">
+              <div class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">🎯 神射手班</div>
+              <div class="text-lg font-black mt-0.5">${sniperKing ? `${sniperKing.theme.mascot} ${sniperKing.name}` : '從缺'}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${sniperKing ? `命中率 ${sniperKing.acc}% (${sniperKing.correct}/${sniperKing.answered})` : '尚無作答紀錄'}</div>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      const tieBanner = (podiumRevealStep >= 3 && tiedTop.length >= 2) ? `
+        <div class="p-3.5 rounded-2xl bg-red-600/15 border-2 border-red-500/50 flex flex-wrap items-center justify-between gap-2 animate-pop">
+          <div class="text-sm font-black text-red-600 dark:text-red-400">
+            ⚡ 冠軍同分！${tiedTop.map(c => c.name).join(' 與 ')} 同奪 ${tiedTop[0].score} 分！
+          </div>
+          <button onclick="startSuddenDeath()" class="px-4 py-2 rounded-xl bg-red-600 text-white font-black text-xs sm:text-sm hover:bg-red-700 transition shadow-md cursor-pointer">
+            ⚡ 進入突然死亡加時賽！
+          </button>
+        </div>
+      ` : '';
+
+      document.getElementById('podiumBody').innerHTML = podiumHTML + tieBanner + awardsHTML + restHTML;
+
+      // Footer controls
+      const footer = document.getElementById('podiumFooter');
+      if (podiumRevealStep < 3) {
+        const btnLabels = [
+          '🥁 揭曉季軍（第 3 名）！',
+          '🥁 揭曉亞軍（第 2 名）！',
+          '👑 鼓聲倒數！揭曉總冠軍！'
+        ];
+        footer.innerHTML = `
+          <span class="text-xs text-[var(--muted-foreground)]">按掣製造全場懸念氣氛！</span>
+          <button onclick="advancePodiumReveal()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white font-black text-sm sm:text-base hover:opacity-95 transition shadow-lg cursor-pointer">
+            ${btnLabels[podiumRevealStep]}
+          </button>
+        `;
+      } else {
+        footer.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportScorecardPNG(buildCurrentSnapshot())" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs sm:text-sm hover:opacity-95 transition shadow-xs cursor-pointer">
+              🖼️ 下載成績單 (PNG)
+            </button>
+            <button onclick="exportResultsCSV(buildCurrentSnapshot())" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 text-white font-bold text-xs sm:text-sm hover:opacity-95 transition shadow-xs cursor-pointer">
+              📊 匯出 Excel (CSV)
+            </button>
+            <button onclick="manualSaveHistory()" class="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold text-xs sm:text-sm hover:opacity-85 transition cursor-pointer">
+              💾 儲存紀錄
+            </button>
+          </div>
+          <button onclick="launchFireworks(5); fireConfetti(140); playFanfare();" class="px-4 py-2 rounded-xl bg-amber-500 text-white font-bold text-xs sm:text-sm hover:bg-amber-600 transition cursor-pointer">
+            🎆 放煙花！
+          </button>
+        `;
+      }
+    }
+
+    // ========= SAVE / EXPORT (PNG + CSV + HISTORY BOOK) =========
+    function buildCurrentSnapshot() {
+      const { ranked, speedKing, streakKing, sniperKing } = computeRankAndAwards(state.classes);
+      return {
+        id: state.matchSavedId || ('match_' + Date.now()),
+        savedAt: new Date().toLocaleString('zh-HK'),
+        schoolName: state.schoolName,
+        eventDate: state.eventDate,
+        gameTitle: GAME_TITLE,
+        totalPlayed: state.playedIds.length,
+        targetCount: state.targetCount,
+        ranked,
+        awards: {
+          speed: speedKing ? `${speedKing.name}（極速${speedKing.lightning}次・均速${speedKing.avgSec}s）` : '從缺',
+          streak: streakKing ? `${streakKing.name}（${streakKing.maxStreak}連勝）` : '從缺',
+          sniper: sniperKing ? `${sniperKing.name}（命中率${sniperKing.acc}%）` : '從缺'
+        },
+        logs: state.logs
+      };
+    }
+
+    function autoSaveMatchToHistory() {
+      if (state.playedIds.length === 0) return;
+      const snap = buildCurrentSnapshot();
+      state.matchSavedId = snap.id;
+      const hist = loadHistory().filter(h => h.id !== snap.id);
+      hist.unshift(snap);
+      saveHistory(hist);
+      saveState();
+    }
+
+    function manualSaveHistory() {
+      autoSaveMatchToHistory();
+      showHypeBanner('💾 賽果已儲存！', '可隨時喺頂部「📜 紀錄」翻查或重載', 'from-emerald-500 to-teal-600');
+    }
+
+    function openHistoryModal() {
+      const hist = loadHistory();
+      const body = document.getElementById('historyBody');
+      if (hist.length === 0) {
+        body.innerHTML = `<div class="py-10 text-center text-sm text-[var(--muted-foreground)]">暫時未有已儲存嘅歷史賽果紀錄。完成比賽進入頒獎台後會自動儲存！</div>`;
+      } else {
+        body.innerHTML = hist.map(h => `
+          <div class="p-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-amber-600 dark:text-amber-400">${h.schoolName} · ${h.eventDate}</div>
+                <div class="text-base font-black">${h.gameTitle} <span class="text-xs font-normal text-[var(--muted-foreground)]">（共答 ${h.totalPlayed} 題｜儲存於 ${h.savedAt}）</span></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="exportHistoryItem('${h.id}', 'png')" class="px-2.5 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold cursor-pointer">🖼️ PNG</button>
+                <button onclick="exportHistoryItem('${h.id}', 'csv')" class="px-2.5 py-1 rounded-lg bg-sky-600/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 text-xs font-bold cursor-pointer">📊 CSV</button>
+                <button onclick="deleteHistoryItem('${h.id}')" class="px-2.5 py-1 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 border border-red-500/30 text-xs font-bold cursor-pointer">🗑️</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 text-center text-xs">
+              ${h.ranked.map((c, i) => `
+                <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                  <div class="font-bold">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)} ${c.name}</div>
+                  <div class="text-base font-black font-mono">${c.score}分</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="text-[11px] text-[var(--muted-foreground)] flex flex-wrap gap-3">
+              <span>⚡極速王：<b>${h.awards.speed}</b></span>
+              <span>🔥連勝王：<b>${h.awards.streak}</b></span>
+              <span>🎯神射手：<b>${h.awards.sniper}</b></span>
+            </div>
+          </div>
+        `).join('');
+      }
+      openModal('historyModal');
+    }
+
+    function exportHistoryItem(id, fmt) {
+      const snap = loadHistory().find(h => h.id === id);
+      if (!snap) return;
+      if (fmt === 'png') exportScorecardPNG(snap);
+      else exportResultsCSV(snap);
+    }
+
+    function deleteHistoryItem(id) {
+      if (!confirm('確定要刪除此條歷史賽果紀錄？')) return;
+      saveHistory(loadHistory().filter(h => h.id !== id));
+      openHistoryModal();
+    }
+
+    function exportResultsCSV(snap) {
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = [];
+      rows.push(['學校／活動', snap.schoolName, '遊戲項目', snap.gameTitle, '日期', snap.eventDate, '完成題數', snap.totalPlayed]);
+      rows.push([]);
+      rows.push(['名次', '班別', '總分', '作答題數', '答對題數', '命中率(%)', '極速秒殺次數', '最長連勝', '平均答對秒數', '剩餘復活卡', '剩餘刪去法', '剩餘雙倍卡']);
+      snap.ranked.forEach((c, i) => {
+        rows.push([i + 1, c.name, c.score, c.answered, c.correct, c.acc + '%', c.lightning, c.maxStreak, c.avgSec ?? '-', c.revive, c.fifty, c.dbl]);
+      });
+      rows.push([]);
+      rows.push(['趣味特別獎', '⚡極速反應王', snap.awards.speed, '🔥連勝火神獎', snap.awards.streak, '🎯神射手班', snap.awards.sniper]);
+      rows.push([]);
+      rows.push(['題序', '題號', '主題', '作答班別', '第幾批3人代表', '所選答案', '正確答案', '結果', '耗時(秒)', '速度檔位', '使用錦囊', '本題得分', '加時賽']);
+      (snap.logs || []).forEach(l => {
+        rows.push([l.seq, 'Q' + l.qId, l.catName, l.className, '第' + l.squad + '批', l.chosen, l.ans, l.ok ? '答對' : '答錯/超時', l.elapsed, l.tier, l.lifelines, l.pts, l.suddenDeath ? '是' : '否']);
+      });
+
+      const csv = '\uFEFF' + rows.map(r => r.map(esc).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PLKWCC_${snap.gameTitle}_賽果計分表.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function exportScorecardPNG(snap) {
+      const W = 1200, H = 880;
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+
+      // Header Banner Gradient
+      const hGrad = ctx.createLinearGradient(0, 0, W, 175);
+      hGrad.addColorStop(0, PNG_C1);
+      hGrad.addColorStop(1, PNG_C2);
+      ctx.fillStyle = hGrad;
+      ctx.fillRect(0, 0, W, 175);
+
+      // Decorative snowflakes in header
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      for (let i = 0; i < 28; i++) {
+        ctx.beginPath();
+        ctx.arc((i * 97) % W, (i * 43) % 165, 2 + (i % 4), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Header Text
+      ctx.fillStyle = '#fde68a';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${snap.schoolName}  •  ${snap.eventDate}`, W / 2, 56);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 46px sans-serif';
+      ctx.fillText(`🏆 ${snap.gameTitle}・官方賽果成績單`, W / 2, 118);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.font = '600 18px sans-serif';
+      ctx.fillText(`共完成 ${snap.totalPlayed} 題｜五班每輪派 3 位代表接力作答`, W / 2, 152);
+
+      // Top 3 Visual Podium
+      const top3 = [
+        { item: snap.ranked[1], x: 180, y: 270, w: 240, h: 120, color: '#94a3b8', rank: '🥈 亞軍 2nd' },
+        { item: snap.ranked[0], x: 480, y: 225, w: 240, h: 165, color: '#f59e0b', rank: '👑 總冠軍 1st' },
+        { item: snap.ranked[2], x: 780, y: 295, w: 240, h: 95, color: '#ea580c', rank: '🥉 季軍 3rd' }
+      ];
+      top3.forEach(p => {
+        if (!p.item) return;
+        roundRect(ctx, p.x, p.y, p.w, p.h, 18);
+        ctx.fillStyle = 'rgba(255,255,255,0.07)';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = p.color;
+        ctx.stroke();
+
+        ctx.fillStyle = p.color;
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(p.rank, p.x + p.w / 2, p.y + 34);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 34px sans-serif';
+        ctx.fillText(p.item.name, p.x + p.w / 2, p.y + 74);
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '900 28px monospace';
+        ctx.fillText(`${p.item.score} 分`, p.x + p.w / 2, p.y + p.h - 16);
+      });
+
+      // 5-Class Table
+      const ty = 420;
+      roundRect(ctx, 70, ty, W - 140, 260, 18);
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.stroke();
+
+      const cols = [135, 260, 415, 575, 730, 895, 1045];
+      const headers = ['名次', '班別', '總分', '答對/作答', '命中率', '⚡極速次數', '🔥最高連勝'];
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 18px sans-serif';
+      headers.forEach((h, i) => ctx.fillText(h, cols[i], ty + 36));
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.beginPath(); ctx.moveTo(90, ty + 52); ctx.lineTo(W - 90, ty + 52); ctx.stroke();
+
+      snap.ranked.forEach((c, idx) => {
+        const ry = ty + 88 + idx * 39;
+        ctx.fillStyle = idx === 0 ? '#fbbf24' : '#f8fafc';
+        ctx.font = idx === 0 ? '900 22px sans-serif' : '700 20px sans-serif';
+        const vals = [`#${idx + 1}`, c.name, `${c.score} 分`, `${c.correct} / ${c.answered}`, `${c.acc}%`, `${c.lightning} 次`, `${c.maxStreak} 連勝`];
+        vals.forEach((v, ci) => ctx.fillText(v, cols[ci], ry));
+      });
+
+      // 3 Special Awards Cards
+      const ay = 708;
+      const awCards = [
+        { title: '⚡ 極速反應王', val: snap.awards.speed, color: '#f59e0b' },
+        { title: '🔥 連勝火神獎', val: snap.awards.streak, color: '#f97316' },
+        { title: '🎯 神射手班', val: snap.awards.sniper, color: '#10b981' }
+      ];
+      awCards.forEach((aw, i) => {
+        const x = 70 + i * 365;
+        roundRect(ctx, x, ay, 330, 105, 16);
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = aw.color;
+        ctx.stroke();
+
+        ctx.fillStyle = aw.color;
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(aw.title, x + 165, ay + 38);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 19px sans-serif';
+        ctx.fillText(aw.val, x + 165, ay + 76);
+      });
+
+      // Footer
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.font = '500 15px sans-serif';
+      ctx.fillText(`保良局胡忠中學・愛敬勤誠  |  中四聖誕聯歡問答大賽紀念成績單`, W / 2, 852);
+
+      const a = document.createElement('a');
+      a.href = cv.toDataURL('image/png');
+      a.download = `PLKWCC_${snap.gameTitle}_賽果成績單.png`;
+      a.click();
+    }
+
+    // ========= GRID & SETTINGS MODALS =========
+    function openGridModal() {
+      const played = new Set(state.playedIds);
+      const catColors = {"hk": "border-sky-500/40 bg-sky-500/10", "food": "border-orange-500/40 bg-orange-500/10", "tech": "border-violet-500/40 bg-violet-500/10", "safe": "border-emerald-500/40 bg-emerald-500/10", "xmas": "border-rose-500/40 bg-rose-500/10"};
+      document.getElementById('questionGridBody').innerHTML = QUESTIONS.map(q => {
+        const isDone = played.has(q.id);
+        const isCurrent = state.currentQId === q.id;
+        return `
+          <button onclick="closeModal('gridModal'); run321AndStart(${q.id});" class="p-2 rounded-xl border text-center transition cursor-pointer ${isDone ? 'opacity-35 bg-[var(--secondary)] border-[var(--border)]' : catColors[q.cat]} ${isCurrent ? 'ring-2 ring-amber-500 font-extrabold' : 'hover:scale-105'}">
+            <div class="text-sm font-bold">${q.id}${isDone ? ' ✓' : ''}</div>
+            <div class="text-xs truncate opacity-80">${q.visual.split(' ')[0]}</div>
+          </button>
+        `;
+      }).join('');
+      openModal('gridModal');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('schoolNameInput').value = state.schoolName;
+      document.getElementById('eventDateInput').value = state.eventDate;
+      document.getElementById('classNameInputs').innerHTML = state.classes.map((c, i) => `
+        <input id="clsName_${i}" type="text" value="${c.name}" maxlength="8" class="w-full px-2 py-1.5 text-center rounded-xl bg-[var(--background)] border border-[var(--border)] font-extrabold text-sm" />
+      `).join('');
+      document.getElementById('mainTimerInput').value = state.mainTimerSec;
+      document.getElementById('targetCountInput').value = String(state.targetCount);
+      document.getElementById('introToggleInput').checked = !!state.introCountdown;
+      openModal('settingsModal');
+    }
+
+    function saveSettings() {
+      const sn = document.getElementById('schoolNameInput').value.trim();
+      const ed = document.getElementById('eventDateInput').value.trim();
+      if (sn) state.schoolName = sn;
+      if (ed) state.eventDate = ed;
+      for (let i = 0; i < 5; i++) {
+        const val = document.getElementById(`clsName_${i}`).value.trim();
+        if (val) state.classes[i].name = val;
+      }
+      state.mainTimerSec = Math.max(5, Math.min(120, parseInt(document.getElementById('mainTimerInput').value) || 20));
+      state.targetCount = parseInt(document.getElementById('targetCountInput').value) || 50;
+      state.introCountdown = document.getElementById('introToggleInput').checked;
+      saveState();
+      closeModal('settingsModal');
+      renderAll();
+    }
+
+    function resetFullGame() {
+      if (!confirm('確定要重置今場分數開新局？（已儲存嘅歷史紀錄冊會完整保留！）')) return;
+      stopTimer();
+      const keep = {
+        schoolName: state.schoolName,
+        eventDate: state.eventDate,
+        names: state.classes.map(c => c.name),
+        targetCount: state.targetCount,
+        mainTimerSec: state.mainTimerSec,
+        introCountdown: state.introCountdown
+      };
+      state = defaultState();
+      state.schoolName = keep.schoolName;
+      state.eventDate = keep.eventDate;
+      state.targetCount = keep.targetCount;
+      state.mainTimerSec = keep.mainTimerSec;
+      state.introCountdown = keep.introCountdown;
+      keep.names.forEach((n, i) => state.classes[i].name = n);
+      timerLeft = state.mainTimerSec;
+      saveState();
+      closeModal('settingsModal');
+      renderAll();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+
+    // ========= KEYBOARD SHORTCUTS =========
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleTimer();
+      } else if (['Digit1', 'Digit2', 'Digit3', 'Digit4'].includes(e.code)) {
+        pickOption(parseInt(e.code.replace('Digit', '')) - 1);
+      } else if (e.code === 'Enter') {
+        if (state.phase === 'welcome') goToHandoff(false);
+        else if (state.phase === 'handoff') launchSequential();
+        else if (state.phase === 'revealed') goToHandoff(true);
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        closeModal('gridModal'); closeModal('podiumModal'); closeModal('historyModal'); closeModal('settingsModal');
+      }
+    });
+
+    // ========= SNOWFALL & FIREWORKS + CONFETTI CANVAS =========
+    const snowCanvas = document.getElementById('snowCanvas');
+    const sCtx = snowCanvas.getContext('2d');
+    let flakes = [];
+    function initSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      flakes = Array.from({ length: 48 }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.5 + 1.0,
+        vy: Math.random() * 0.65 + 0.25,
+        vx: (Math.random() - 0.5) * 0.35
+      }));
+    }
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      const isLight = document.documentElement.classList.contains('light');
+      sCtx.fillStyle = isLight ? 'rgba(148, 163, 184, 0.30)' : 'rgba(255, 255, 255, 0.22)';
+      for (const f of flakes) {
+        sCtx.beginPath(); sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sCtx.fill();
+        f.y += f.vy; f.x += f.vx;
+        if (f.y > snowCanvas.height) { f.y = -4; f.x = Math.random() * snowCanvas.width; }
+        if (f.x > snowCanvas.width) f.x = 0;
+        if (f.x < 0) f.x = snowCanvas.width;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    initSnow(); drawSnow();
+    window.addEventListener('resize', initSnow);
+
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+    let sparks = [];
+    function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+    resizeFx();
+    window.addEventListener('resize', resizeFx);
+
+    function fireConfetti(count = 60) {
+      const colors = ['#ef4444', '#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#a855f7', '#fde047'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: fxCanvas.width * (0.18 + Math.random() * 0.64),
+          y: fxCanvas.height * 0.30,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 11 - 3,
+          size: Math.random() * 6.5 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.28,
+          life: 95 + Math.random() * 50
+        });
+      }
+    }
+
+    function launchFireworks(bursts = 3) {
+      const colors = ['#fbbf24', '#ef4444', '#10b981', '#38bdf8', '#f472b6', '#a855f7'];
+      for (let b = 0; b < bursts; b++) {
+        setTimeout(() => {
+          const cx = fxCanvas.width * (0.18 + Math.random() * 0.64);
+          const cy = fxCanvas.height * (0.16 + Math.random() * 0.36);
+          const col = colors[Math.floor(Math.random() * colors.length)];
+          for (let i = 0; i < 36; i++) {
+            const ang = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.12;
+            const spd = 2.5 + Math.random() * 6.5;
+            sparks.push({
+              x: cx, y: cy,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              r: 2.2 + Math.random() * 2.2,
+              color: i % 3 === 0 ? '#ffffff' : col,
+              life: 48 + Math.random() * 25
+            });
+          }
+        }, b * 240);
+      }
+    }
+
+    function loopFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.27; p.rot += p.vrot; p.life--;
+        fxCtx.save();
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.globalAlpha = Math.min(1, p.life / 25);
+        fxCtx.fillStyle = p.color;
+        fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        fxCtx.restore();
+      }
+      sparks = sparks.filter(s => s.life > 0);
+      for (const s of sparks) {
+        s.x += s.vx; s.y += s.vy; s.vx *= 0.96; s.vy = s.vy * 0.96 + 0.08; s.life--;
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.min(1, s.life / 22);
+        fxCtx.fillStyle = s.color;
+        fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); fxCtx.fill();
+        fxCtx.restore();
+      }
+      requestAnimationFrame(loopFx);
+    }
+    loopFx();
+
+    renderAll();
+  </script>
+</body>
+</html>
